@@ -2,7 +2,7 @@
 export const profile = {
   en: 'Haoyi Zhao',
   zh: '赵豪宜',
-  email: 'haoyizhao@mail.ustc.edu.cn',
+  email: 'zhaohaoyi2004@gmail.com',
   github: 'https://github.com/Yoon1230',
   review: 'https://openreview.net/profile?id=~Haoyi_Zhao3',
   ustc: 'https://www.ustc.edu.cn/',
@@ -11,12 +11,14 @@ export const profile = {
 
 export const biography = {
   en: [
-    "I am a master's student in Computer Technology at the University of Science and Technology of China, where I began my graduate study in September 2026. My research focuses on time series.",
-    'I studied at Hefei University of Technology from 2022 to 2026 and graduated in June 2026. During my undergraduate study, I worked on low-level vision and event-based image restoration.',
+    'I’m looking for machine learning roles in search, advertising, and recommendation systems. I’d appreciate a referral!',
+    "I am a master's student in Computer Technology at the University of Science and Technology of China, where I began my graduate study in September 2026.",
+    'I studied at Hefei University of Technology from 2022 to 2026 and graduated in June 2026.',
   ],
   zh: [
-    '我于 2026 年 9 月进入中国科学技术大学攻读计算机技术硕士，研究方向为时间序列。',
-    '2022 至 2026 年，我在合肥工业大学完成本科阶段学习，并于 2026 年 6 月毕业。本科期间主要从事低层视觉与事件相机图像复原研究。',
+    '我希望从事搜广推相关的算法工作，欢迎内推！',
+    '我于 2026 年 9 月进入中国科学技术大学攻读计算机技术硕士。',
+    '2022 至 2026 年，我在合肥工业大学完成本科阶段学习，并于 2026 年 6 月毕业。',
   ],
 };
 

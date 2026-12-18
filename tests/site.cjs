@@ -49,7 +49,7 @@ async function test(browser) {
     assert.equal(await count('#projects, [href="#projects"], .project'), 0);
     assert.doesNotMatch(await page.content(), /dblp|先进技术研究院|Institute of Advanced Technology/i);
     const schoolLinks = ['https://www.ustc.edu.cn/', 'https://www.hfut.edu.cn/'];
-    for (const selector of ['.bio a', '#education h3 a']) {
+    for (const selector of ['.bio a[href^="https:"]', '#education h3 a']) {
       assert.deepEqual(
         await page.locator(selector).evaluateAll((links) => links.map((a) => a.href)),
         schoolLinks,
@@ -59,7 +59,19 @@ async function test(browser) {
     const text = biography[language === 'zh' ? 'zh' : 'en'];
     assert.deepEqual(await page.locator('.bio p').allTextContents(), text);
     const slides = await page.locator('#story .slide p').allTextContents();
-    assert.deepEqual([slides[0], slides.at(-1)], text);
+    assert.equal(slides[0], text[0]);
+    const pitch =
+      language === 'zh'
+        ? /搜广推.*欢迎内推/
+        : /search, advertising, and recommendation systems.*referral/;
+    assert.match(text[0], pitch);
+    assert.doesNotMatch(text.join(' '), /time series|low-level vision|研究方向|时间序列|低层视觉/i);
+    assert.match(await page.locator('meta[name=description]').getAttribute('content'), pitch);
+    const email = 'zhaohaoyi2004@gmail.com';
+    assert.equal(await page.locator('.address a').textContent(), email);
+    for (const link of ['.address a', '.social a[href^="mailto:"]', '.bio .referral']) {
+      assert.equal(await page.locator(link).getAttribute('href'), 'mailto:' + email);
+    }
     assert.equal(await count('.paper .resources a[href^="https://github.com/"]'), 3);
     assert.equal(await page.locator('#portrait img').getAttribute('src'), 'assets/haoyi.jpg');
     assert.match(await page.locator('#morits h3 a').getAttribute('href'), /id=ZIfKzboCqr$/);

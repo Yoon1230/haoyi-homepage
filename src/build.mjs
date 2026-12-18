@@ -88,16 +88,20 @@ function render(lang) {
   const ustc = l('University of Science and Technology of China', '中国科学技术大学');
   const hfut = l('Hefei University of Technology', '合肥工业大学');
   const bio = biography[lang];
+  const referral = l('I’d appreciate a referral', '欢迎内推');
   const formatBio = (text) => {
     let formatted = text.replace(ustc, uni('ustc', ustc)).replace(hfut, uni('hfut', hfut));
     for (const phrase of [
       l('September 2026', '2026 年 9 月'),
-      l('time series', '时间序列'),
+      l('search, advertising, and recommendation systems', '搜广推'),
       l('2022 to 2026', '2022 至 2026 年'),
-      l('low-level vision', '低层视觉'),
     ]) {
       formatted = formatted.replace(phrase, `<strong>${phrase}</strong>`);
     }
+    formatted = formatted.replace(
+      referral,
+      `<a class="referral" href="mailto:${me.email}">${referral}</a>`,
+    );
     return `<p>${formatted}</p>`;
   };
   const socials = [
@@ -212,15 +216,20 @@ function render(lang) {
       'periodic',
       'PMSC · AAAI 2027  /  TFNS · NeurIPS 2026',
     ],
-    [l('Beyond the frame', '帧与帧之间'), bio[1], 'events', 'EvTSR · AAAI 2026  /  EvTurM · IEEE SPL'],
+    [
+      l('Beyond the frame', '帧与帧之间'),
+      l(
+        'During my undergraduate studies at Hefei University of Technology, I used event cameras to restore distorted video and make blurred text readable.',
+        '在合肥工业大学读本科时，我用事件相机复原受大气湍流干扰的视频，让模糊的文字重新变得清晰。',
+      ),
+      'events',
+      'EvTSR · AAAI 2026  /  EvTurM · IEEE SPL',
+    ],
   ];
   const ctrl = (id, ic, txt) =>
     `<button id="${id}" class="circle" aria-label="${txt}" title="${txt}">${icon(ic)}</button>`;
   const close = `<button class="circle dismiss" aria-label="${labels.close}" title="${labels.close}">${icon('X')}</button>`;
-  const description = l(
-    'Haoyi Zhao is a master’s student in Computer Technology at USTC. His research focuses on time series.',
-    '赵豪宜，中国科学技术大学计算机技术硕士研究生，研究方向为时间序列。',
-  );
+  const description = `${me[lang]} · USTC · ${bio[0]}`;
   return `<!doctype html>
 <html lang="${l('en', 'zh-CN')}">
 <head>
@@ -250,7 +259,7 @@ function render(lang) {
       },
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'Hefei University of Technology' },
       sameAs: [me.github, me.review],
-      knowsAbout: ['Time series forecasting', 'Event-based vision'],
+      description: bio[0],
       subjectOf: papers.map((p) => ({ '@type': 'ScholarlyArticle', name: p.title, url: forum(p) })),
     },
   })}</script>
