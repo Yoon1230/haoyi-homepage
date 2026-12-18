@@ -31,7 +31,7 @@ export const papers = [
     title: 'MorITS: Morphology-Aware Modeling for Irregular Time Series Forecasting',
     venue: 'ICLR 2027',
     book: 'International Conference on Learning Representations',
-    authors: ['Haoyi Zhao', 'Yishan Jiang', 'Jiqian Yang', 'Ji Chang', 'Dawei Ma', 'Wenjun Lv'],
+    authors: ['Haoyi Zhao', 'Yishan Jiang', 'Ji Chang', 'Zerui Li', 'Wenjun Lv'],
     figure: 'morits.png',
     en: 'MorITS uses the timing and gaps in observations to decide how to process each segment and share information across segments.',
     zh: 'MorITS 根据观测时刻与缺失模式选择适合各时间片段的专家，并调节片段之间的信息传递。',

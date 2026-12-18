@@ -5,6 +5,10 @@ const { pathToFileURL } = require('node:url');
 const path = require('node:path');
 const root = process.env.SITE_BASE || pathToFileURL(path.resolve(__dirname, '..') + '/');
 const file = (name) => new URL(name, root).href;
+const openReviewBylines = {
+  morits: 'Haoyi Zhao, Yishan Jiang, Ji Chang, Zerui Li, Wenjun Lv',
+  pmsc: 'Yishan Jiang, Haoyi Zhao, Ji Chang, Zerui Li, Yuling Li, Wenjun Lv',
+};
 
 async function test(browser) {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
@@ -81,10 +85,9 @@ async function test(browser) {
     assert.equal(await page.locator('#portrait img').getAttribute('src'), 'assets/haoyi.jpg');
     assert.match(await page.locator('#morits h3 a').getAttribute('href'), /id=ZIfKzboCqr$/);
     assert.match(await page.locator('#pmsc h3 a').getAttribute('href'), /id=lOtdYRh3FP$/);
-    assert.match(
-      await page.locator('#pmsc .authors').innerText(),
-      /^Yishan Jiang, Haoyi Zhao, Ji Chang, Zerui Li, Yuling Li, Wenjun Lv$/,
-    );
+    for (const [key, byline] of Object.entries(openReviewBylines)) {
+      assert.equal(await page.locator('#' + key + ' .authors').innerText(), byline);
+    }
     assert.equal(await count('html[data-still]'), 1);
     for (const width of [
       320, 360, 375, 390, 428, 480, 555, 560, 700, 731, 768, 820, 950, 951, 1024, 1280, 1440, 1920,
@@ -142,6 +145,12 @@ async function test(browser) {
       await click('#copy-bib');
       const citation = await page.evaluate(() => window.lastCopied);
       assert.match(citation, /Haoyi Zhao/);
+      if (openReviewBylines[key]) {
+        assert.equal(
+          citation.match(/author = \{([^}]+)\}/)?.[1],
+          openReviewBylines[key].replaceAll(', ', ' and '),
+        );
+      }
       assert.ok(citation.includes(key));
       await page.keyboard.press('Escape');
     }
