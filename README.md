@@ -2,7 +2,7 @@
 
 中国科学技术大学 · 我希望从事搜广推相关的算法工作，欢迎内推！
 
-[英文主页](index.html) · [中文主页](zh.html) · [深色预览](preview/dark.png) · [中文预览](preview/zh.png) · [手机预览](preview/mobile.png)
+[英文主页](https://yoon1230.github.io/haoyi-homepage/) · [中文主页](https://yoon1230.github.io/haoyi-homepage/zh.html) · [深色预览](preview/dark.png) · [中文预览](preview/zh.png) · [手机预览](preview/mobile.png)
 
 ![英文首页预览](preview/home.png)
 
@@ -10,7 +10,7 @@
 
 直接用浏览器打开 `index.html` 或 `zh.html`。页面、字体、头像与论文图均保存在仓库内。论文与代码外链需要联网。
 
-也可以在项目目录中运行 `node src/preview.mjs`，然后打开 [本地预览](http://127.0.0.1:4177/)。预览服务只监听本机。项目未配置自动发布。
+也可以在项目目录中运行 `node src/preview.mjs`，然后打开 [本地预览](http://127.0.0.1:4177/)。预览服务只监听本机。将更新推送到 `main` 分支后，GitHub Pages 会从仓库根目录自动发布。
 
 ## 更新内容
 
@@ -23,7 +23,7 @@
 ## 内容与素材
 
 - MorITS 的作者顺序和框架图来自论文原稿。PMSC 的作者顺序与框架图来自作者提供的 OpenReview 截图。两项录用由作者确认。BibTeX 按现有资料生成，正式出版后可补充页码和 DOI。
-- 旧论文、头像、教育经历与荣誉沿用[原主页](https://yoon1230.github.io/academic-homepage/)。
+- 旧论文、头像、教育经历与荣誉沿用原主页。
 - 页面布局与交互参考 [Rongsheng Wang 的个人主页](https://w-r-s.github.io/)。动画及页面代码独立实现。研究介绍中的曲线用于演示，不表示实验数据。
 - 学校标识来自 [USTC](https://en.wikipedia.org/wiki/File:Logo_of_University_of_Science_and_Technology_of_China.svg) 与 [HFUT](https://en.wikipedia.org/wiki/File:Hefei_University_of_Technology_logo.png) 的校徽资料，权利归相应学校所有。
 - [Outfit 字体许可](assets/fonts/OFL.txt) · [Lucide 图标许可](assets/Lucide-LICENSE.txt)。GitHub 标志归 GitHub 所有。

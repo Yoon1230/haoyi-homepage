@@ -229,6 +229,8 @@ function render(lang) {
   const ctrl = (id, ic, txt) =>
     `<button id="${id}" class="circle" aria-label="${txt}" title="${txt}">${icon(ic)}</button>`;
   const close = `<button class="circle dismiss" aria-label="${labels.close}" title="${labels.close}">${icon('X')}</button>`;
+  const site = 'https://yoon1230.github.io/haoyi-homepage/';
+  const canonical = zh ? site + 'zh.html' : site;
   const description = `${me[lang]} · USTC · ${bio[0]}`;
   return `<!doctype html>
 <html lang="${l('en', 'zh-CN')}">
@@ -241,14 +243,18 @@ function render(lang) {
   <meta property="og:title" content="Haoyi Zhao · 赵豪宜">
   <meta property="og:description" content="${description}">
   <meta property="og:type" content="profile">
+  <meta property="og:url" content="${canonical}">
+  <meta property="og:image" content="${site}assets/haoyi.jpg">
+  <link rel="canonical" href="${canonical}">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="alternate" hreflang="en" href="./index.html">
-  <link rel="alternate" hreflang="zh" href="./zh.html">
+  <link rel="alternate" hreflang="en" href="${site}">
+  <link rel="alternate" hreflang="zh" href="${site}zh.html">
   <link rel="stylesheet" href="style.css">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('hz-theme')||'light'}catch{}</script>
   <script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
+    url: canonical,
     mainEntity: {
       '@type': 'Person',
       name: me.en,
