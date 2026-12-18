@@ -43,6 +43,24 @@ async function test(browser) {
     });
     assert.deepEqual(issues, []);
     assert.equal(await count('article.paper'), 5);
+    assert.equal(await count('nav a'), 3);
+    assert.equal(await count('header .mark, #knot'), 0);
+    assert.equal(await count('.social a'), 3);
+    assert.equal(await count('#projects, [href="#projects"], .project'), 0);
+    assert.doesNotMatch(await page.content(), /dblp|先进技术研究院|Institute of Advanced Technology/i);
+    const schoolLinks = ['https://www.ustc.edu.cn/', 'https://www.hfut.edu.cn/'];
+    for (const selector of ['.bio a', '#education h3 a']) {
+      assert.deepEqual(
+        await page.locator(selector).evaluateAll((links) => links.map((a) => a.href)),
+        schoolLinks,
+      );
+    }
+    const { biography } = await import('../src/profile.mjs');
+    const text = biography[language === 'zh' ? 'zh' : 'en'];
+    assert.deepEqual(await page.locator('.bio p').allTextContents(), text);
+    const slides = await page.locator('#story .slide p').allTextContents();
+    assert.deepEqual([slides[0], slides.at(-1)], text);
+    assert.equal(await count('.paper .resources a[href^="https://github.com/"]'), 3);
     assert.equal(await page.locator('#portrait img').getAttribute('src'), 'assets/haoyi.jpg');
     assert.match(await page.locator('#morits h3 a').getAttribute('href'), /id=ZIfKzboCqr$/);
     assert.match(await page.locator('#pmsc h3 a').getAttribute('href'), /id=lOtdYRh3FP$/);
@@ -132,7 +150,7 @@ async function test(browser) {
     await click('#motion');
     assert.equal(await count('html[data-still]'), 0);
     await click('#motion');
-    for (const id of ['education', 'projects', 'research', 'about']) {
+    for (const id of ['education', 'research', 'about']) {
       await click('nav a[href="#' + id + '"]');
       await page.waitForFunction(
         (id) => document.querySelector('nav [aria-current]').hash === '#' + id,

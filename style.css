@@ -181,6 +181,9 @@ header {
   width: min(calc(var(--width) + 48px), 100% - 64px);
   pointer-events: none;
 }
+header nav {
+  grid-column: 2;
+}
 header > * {
   pointer-events: auto;
 }
@@ -193,17 +196,6 @@ header > * {
     inset 0 1px 1px #ffffff26;
   -webkit-backdrop-filter: blur(20px) saturate(145%);
   backdrop-filter: blur(20px) saturate(145%);
-}
-.mark {
-  width: 52px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: radial-gradient(var(--bg) 42%, transparent 74%);
-}
-.mark:hover {
-  transform: rotate(-8deg) scale(1.08);
 }
 nav,
 .preferences,
@@ -232,7 +224,6 @@ nav a[aria-current],
 nav a:hover,
 .filters button:hover,
 .preferences > *:hover,
-.project:hover,
 .school a:hover {
   color: var(--accent);
 }
@@ -280,7 +271,7 @@ nav a:hover,
   display: grid;
   grid-template-columns: 248px 1fr;
   column-gap: 54px;
-  align-items: start;
+  align-items: center;
 }
 .profile {
   display: flex;
@@ -523,17 +514,17 @@ h1 [lang] {
   color: var(--muted);
 }
 .bio p {
-  font-size: 16.3px;
-  line-height: 1.59;
+  font-size: 17px;
+  line-height: 1.7;
   letter-spacing: 0.002em;
   text-wrap: pretty;
 }
 .bio p + p {
-  margin-top: 13px;
+  margin-top: 18px;
 }
 :lang(zh-CN) .bio p {
-  line-height: 1.9;
-  font-size: 16.5px;
+  line-height: 1.95;
+  font-size: 17px;
   text-align: justify;
 }
 .bio a,
@@ -773,15 +764,12 @@ h3 a:hover {
   line-height: 1.75;
   font-size: 15px;
 }
-.school,
-.project {
+.school {
   display: grid;
   align-items: center;
   border-bottom: 1px solid var(--line);
   padding: 21px 0;
   column-gap: 22px;
-}
-.school {
   grid-template-columns: 56px 1fr auto;
 }
 .school img {
@@ -800,23 +788,6 @@ h3 a:hover {
 .awards {
   color: var(--muted);
   font-size: 14px !important;
-}
-.project {
-  grid-template-columns: 64px 80px 1fr 22px;
-  font-size: 15.5px;
-}
-.project strong {
-  font-size: 18px;
-}
-.project-graphic {
-  color: var(--accent);
-}
-.project > svg {
-  font-size: 20px;
-  transition: transform 0.22s;
-}
-.project:hover > svg {
-  transform: translate(2px, -2px);
 }
 footer {
   display: flex;
@@ -1110,9 +1081,6 @@ pre {
     padding: 7px 11px;
     font-size: 13px;
   }
-  .mark {
-    width: 38px;
-  }
   .preferences > * {
     width: 31px;
     height: 32px;
@@ -1219,20 +1187,6 @@ pre {
   .school time {
     grid-column: 2;
   }
-  .project {
-    grid-template-columns: 50px 1fr 20px;
-    gap: 4px 15px;
-  }
-  .project-graphic,
-  .project .icon {
-    grid-row: 1 / 3;
-  }
-  .project .icon {
-    grid-column: 3;
-  }
-  .project span:nth-child(3) {
-    grid-column: 2;
-  }
   footer {
     gap: 13px;
     padding: 32px 0;
@@ -1243,9 +1197,6 @@ pre {
   header {
     width: calc(100% - 26px);
     gap: 7px;
-  }
-  .mark {
-    display: none;
   }
   nav {
     flex: 1;
@@ -1327,9 +1278,6 @@ pre {
   .social a:after {
     display: none;
   }
-  .project {
-    font-size: 14px;
-  }
   footer {
     gap: 9px;
     font-size: 11.5px;
@@ -1391,10 +1339,6 @@ pre {
   h1 {
     font-size: 32px;
   }
-}
-#knot {
-  width: 48px;
-  height: 48px;
 }
 .school-first {
   white-space: nowrap;
@@ -1467,10 +1411,6 @@ body::before {
   }
   .badges {
     margin-top: 5px;
-  }
-  #knot {
-    width: 38px;
-    height: 38px;
   }
 }
 /* The highlight follows the active section or filter. */

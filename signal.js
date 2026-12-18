@@ -4,31 +4,13 @@
   const html = document.documentElement;
   const { sin, cos, PI, max, min, abs, sqrt } = Math;
 
-  // Small, illustrative signal diagrams for the research tour and project links.
+  // Small, illustrative signal diagrams for the research tour.
   for (const box of document.querySelectorAll('[data-plot]')) {
     const kind = box.dataset.plot;
-    const wide = box.closest('.slide');
     let drawing = '';
     const point = (x, y, r, opacity) =>
       `<circle cx="${x}" cy="${y}" r="${r}" opacity="${opacity}" fill="currentColor"/>`;
-    const events = /events|evturm/.test(kind);
-    if (kind === 'evtsr') {
-      const bitmap = [
-        '11110100011111',
-        '10000100010010',
-        '11100100010010',
-        '10000010100010',
-        '11110001000010',
-      ];
-      bitmap.forEach((line, y) =>
-        [...line].forEach((bit, x) => {
-          if (bit === '1') drawing += point(18 + x * 28, 22 + y * 28, 10, 0.93);
-          else if ((x + y) % 3 === 0) drawing += point(18 + x * 28, 22 + y * 28, 4, 0.29);
-        }),
-      );
-      box.innerHTML = `<svg aria-hidden="true" viewBox="0 0 400 155">${drawing}</svg>`;
-      continue;
-    }
+    const events = kind === 'events';
     for (let row = 0; row < 3; row++) {
       const base = 30 + 47 * row;
       const data = [];
@@ -38,28 +20,26 @@
         const y =
           base + 13 * sin(k + row * 0.7) + 5 * cos(k * 2.3 + row) + (row - 1) * sin(k * 0.35) * 6;
         data.push(`${x},${y}`);
-        if (i % 8 === 0) drawing += point(x, base, wide ? 1 : 2, 0.2);
+        if (i % 8 === 0) drawing += point(x, base, 1, 0.2);
         const sample = events
           ? i % 2
           : kind === 'irregular'
             ? (i * i + 7 * row * i + row) % 17 < 4
             : i % 9 === 0;
-        if (sample) drawing += point(x, y, wide ? 3 : 5, 0.86 - row * 0.15);
+        if (sample) drawing += point(x, y, 3, 0.86 - row * 0.15);
         if (events) {
-          drawing += point(x, y + 13 * sin(i * 7.53), wide ? 1.4 : 4, 0.55);
-          drawing += point(x, y - 9 * cos(i * 5.3), wide ? 1.6 : 4, 0.4);
+          drawing += point(x, y + 13 * sin(i * 7.53), 1.4, 0.55);
+          drawing += point(x, y - 9 * cos(i * 5.3), 1.6, 0.4);
         }
       }
       if (!events)
-        drawing += `<polyline points="${data.join(' ')}" stroke="currentColor" stroke-width="${wide ? 1.6 : 6}" fill="none" opacity="${kind === 'irregular' ? 0.28 : 0.95 - row * 0.23}"/>`;
+        drawing += `<polyline points="${data.join(' ')}" stroke="currentColor" stroke-width="1.6" fill="none" opacity="${kind === 'irregular' ? 0.28 : 0.95 - row * 0.23}"/>`;
     }
     box.innerHTML = `<svg aria-hidden="true" viewBox="0 0 400 155">${drawing}</svg>`;
   }
 
   const canvas = $('#field'),
     ctx = canvas.getContext('2d');
-  const logo = $('#knot'),
-    ink = logo.getContext('2d');
   const control = $('#motion'),
     labels = JSON.parse($('#labels').textContent);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -225,27 +205,6 @@
     }
     ctx.globalAlpha = 1;
   }
-  // A rotating trefoil rendered as a band of sampled points.
-  function drawKnot() {
-    ink.clearRect(0, 0, 144, 144);
-    ink.fillStyle = html.dataset.theme === 'dark' ? '#d8eaf4' : '#0b2536';
-    const a = 0.66 + 0.29 * sin(time * 0.44),
-      b = time * 0.26;
-    for (let i = 0; i < 122; i++) {
-      const t = (i / 122) * PI * 2;
-      for (let j = 0; j < 6; j++) {
-        const f = j / 5 - 0.5;
-        const radius = 1.9 + cos(t * 3) * 0.86 + f * 0.77;
-        const x = radius * cos(2 * t + b),
-          y = radius * sin(t * 2 + b),
-          z = sin(t * 3) * 1.08 + f * 0.73;
-        const depth = sin(a) * y + cos(a) * z;
-        const scale = 19.2 + depth * 0.75;
-        ink.globalAlpha = 0.61 + depth * 0.14;
-        ink.fillRect(71 + scale * x, 71 + scale * (y * cos(a) - z * sin(a)), 2.65, 2.65);
-      }
-    }
-  }
   function draw() {
     ctx.clearRect(0, 0, W, H);
     const dark = html.dataset.theme === 'dark';
@@ -288,7 +247,6 @@
       );
     }
     ctx.globalAlpha = 1;
-    drawKnot();
   }
   function resize() {
     W = html.clientWidth;

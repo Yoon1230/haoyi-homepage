@@ -5,9 +5,19 @@ export const profile = {
   email: 'haoyizhao@mail.ustc.edu.cn',
   github: 'https://github.com/Yoon1230',
   review: 'https://openreview.net/profile?id=~Haoyi_Zhao3',
-  dblp: 'https://dblp.org/pid/244/7578',
   ustc: 'https://www.ustc.edu.cn/',
   hfut: 'https://www.hfut.edu.cn/',
+};
+
+export const biography = {
+  en: [
+    "I am a master's student in Computer Technology at the University of Science and Technology of China, where I began my graduate study in September 2026. My research focuses on time series.",
+    'I studied at Hefei University of Technology from 2022 to 2026 and graduated in June 2026. During my undergraduate study, I worked on low-level vision and event-based image restoration.',
+  ],
+  zh: [
+    '我于 2026 年 9 月进入中国科学技术大学攻读计算机技术硕士，研究方向为时间序列。',
+    '2022 至 2026 年，我在合肥工业大学完成本科阶段学习，并于 2026 年 6 月毕业。本科期间主要从事低层视觉与事件相机图像复原研究。',
+  ],
 };
 
 export const papers = [

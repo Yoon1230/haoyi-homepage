@@ -1,4 +1,4 @@
-import { profile as me, papers } from './profile.mjs';
+import { profile as me, biography, papers } from './profile.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
@@ -79,20 +79,31 @@ function render(lang) {
     ['about', l('About', '关于')],
     ['research', l('Research', '研究')],
     ['education', l('Education', '教育')],
-    ['projects', l('Projects', '项目')],
   ];
-  const uni = (slug, en, cn) =>
+  const uni = (slug, name) =>
     ext(
       me[slug],
-      `<span class="school-first"><img class="seal" alt="" src="assets/${slug}.${slug === 'ustc' ? 'svg' : 'png'}">${l(en, cn).split(' ')[0]}</span>${zh ? '' : ' ' + en.split(' ').slice(1).join(' ')}`,
+      `<span class="school-first"><img class="seal" alt="" src="assets/${slug}.${slug === 'ustc' ? 'svg' : 'png'}">${name.split(' ')[0]}</span>${zh ? '' : ' ' + name.split(' ').slice(1).join(' ')}`,
     );
-  const ustc = uni('ustc', 'University of Science and Technology of China', '中国科学技术大学');
-  const hfut = uni('hfut', 'Hefei University of Technology', '合肥工业大学');
+  const ustc = l('University of Science and Technology of China', '中国科学技术大学');
+  const hfut = l('Hefei University of Technology', '合肥工业大学');
+  const bio = biography[lang];
+  const formatBio = (text) => {
+    let formatted = text.replace(ustc, uni('ustc', ustc)).replace(hfut, uni('hfut', hfut));
+    for (const phrase of [
+      l('September 2026', '2026 年 9 月'),
+      l('time series', '时间序列'),
+      l('2022 to 2026', '2022 至 2026 年'),
+      l('low-level vision', '低层视觉'),
+    ]) {
+      formatted = formatted.replace(phrase, `<strong>${phrase}</strong>`);
+    }
+    return `<p>${formatted}</p>`;
+  };
   const socials = [
     ['mailto:' + me.email, 'Mail', labels.email],
     [me.github, 'Github', 'GitHub'],
     [me.review, 'BookOpen', 'OpenReview'],
-    [me.dblp, 'LibraryBig', 'DBLP'],
   ];
   const byId = (id) => papers.find((p) => p.key === id);
   const jump = (id) => `<a class="paper-jump" href="#${id}">${byId(id).name}</a>`;
@@ -125,8 +136,8 @@ function render(lang) {
       '2026-09',
       'Sep',
       l(
-        'I started my master’s at the Institute of Advanced Technology, <strong>USTC</strong>.',
-        '进入<strong>中国科学技术大学</strong>先进技术研究院攻读硕士学位。',
+        'I started my master’s in Computer Technology at <strong>USTC</strong>.',
+        '进入<strong>中国科学技术大学</strong>攻读计算机技术硕士学位。',
       ),
     ],
     [
@@ -181,36 +192,8 @@ function render(lang) {
         <template class="citation">${citation(p)}</template>
       </div>
     </article>`;
-  const projects = [
-    [
-      'tfns',
-      'TFNS',
-      l('Forecasting multivariate time series under changing conditions.', '非平稳多变量时间序列预测。'),
-    ],
-    [
-      'evturm',
-      'EvTurM',
-      l(
-        'Restoring video distorted by atmospheric turbulence.',
-        '使用事件相机复原受大气湍流影响的视频。',
-      ),
-    ],
-    [
-      'evtsr',
-      'EvTSR',
-      l('Reconstructing scene text from frames and events.', '融合图像与事件流，恢复场景文字。'),
-    ],
-  ];
   const slides = [
-    [
-      me[lang],
-      l(
-        'I’m a master’s student in Computer Technology at USTC in Hefei, China. I study how signals change over time.',
-        '我在合肥的中国科学技术大学攻读计算机技术硕士学位，研究随时间变化的信号。',
-      ),
-      'assets/haoyi.jpg',
-      l('Hefei, China', '中国 · 合肥'),
-    ],
+    [me[lang], bio[0], 'assets/haoyi.jpg', l('Hefei, China', '中国 · 合肥')],
     [
       l('Between observations', '观测之间'),
       l(
@@ -229,22 +212,14 @@ function render(lang) {
       'periodic',
       'PMSC · AAAI 2027  /  TFNS · NeurIPS 2026',
     ],
-    [
-      l('Beyond the frame', '帧与帧之间'),
-      l(
-        'Before time series, I worked with event cameras. They capture rapid changes in brightness that help restore distorted video and blurred text.',
-        '本科期间，我用事件相机记录亮度的快速变化，恢复受湍流干扰的视频和模糊的文字。',
-      ),
-      'events',
-      'EvTSR · AAAI 2026  /  EvTurM · IEEE SPL',
-    ],
+    [l('Beyond the frame', '帧与帧之间'), bio[1], 'events', 'EvTSR · AAAI 2026  /  EvTurM · IEEE SPL'],
   ];
   const ctrl = (id, ic, txt) =>
     `<button id="${id}" class="circle" aria-label="${txt}" title="${txt}">${icon(ic)}</button>`;
   const close = `<button class="circle dismiss" aria-label="${labels.close}" title="${labels.close}">${icon('X')}</button>`;
   const description = l(
-    'Haoyi Zhao is a master’s student at USTC studying time series forecasting and event-based vision.',
-    '赵豪宜，中国科学技术大学先进技术研究院硕士研究生，研究时间序列预测与事件视觉。',
+    'Haoyi Zhao is a master’s student in Computer Technology at USTC. His research focuses on time series.',
+    '赵豪宜，中国科学技术大学计算机技术硕士研究生，研究方向为时间序列。',
   );
   return `<!doctype html>
 <html lang="${l('en', 'zh-CN')}">
@@ -287,7 +262,6 @@ function render(lang) {
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="scroll-meter" aria-hidden="true"></div>
   <header>
-    <a href="#about" class="mark" aria-label="${top}"><canvas id="knot" width="144" height="144" aria-hidden="true"></canvas></a>
     <nav class="glass" aria-label="${l('Page sections', '页面导航')}">
       ${nav.map(([id, name], i) => `<a href="#${id}" ${i === 0 ? 'aria-current="location"' : ''}>${name}</a>`).join('')}
     </nav>
@@ -314,15 +288,7 @@ function render(lang) {
       </div>
       <div class="bio">
         <h1 id="name"><span>Haoyi Zhao</span><span lang="zh-CN">赵豪宜</span><button id="copy-name" title="${labels.copyName}" aria-label="${labels.copyName}">${icon('Copy')}${icon('Check')}</button></h1>
-        ${
-          zh
-            ? `<p>我目前在${ustc}先进技术研究院攻读计算机技术硕士学位，主要研究<strong>时间序列预测</strong>。</p>
-        <p>两次测量间隔的长短，能告诉我们什么？当信号的节律发生变化，哪些规律还能用来预测未来？围绕这两个问题，我近期的工作包括 ${jump('morits')}、${jump('pmsc')} 和 ${jump('tfns')}。</p>
-        <p>我本科毕业于${hfut}计算机科学与技术专业。本科期间，我主要研究<strong>事件视觉</strong>，用事件相机复原受大气湍流干扰的视频，让运动中模糊的文字重新变得清晰。</p>`
-            : `<p>I’m studying for a master’s degree in Computer Technology at the Institute of Advanced Technology, ${ustc} (USTC).</p>
-        <p>My research focuses on <strong>time series forecasting</strong>. I study how to make predictions when observations are irregular or a signal’s rhythm changes. My recent work includes ${jump('morits')}, ${jump('pmsc')} and ${jump('tfns')}.</p>
-        <p>I earned my bachelor’s degree in Computer Science at ${hfut}, where I worked on <strong>event-based vision</strong>. I used event cameras to restore video distorted by atmospheric turbulence and to make blurred text readable.</p>`
-        }
+        ${bio.map(formatBio).join('\n        ')}
       </div>
     </section>
 
@@ -347,31 +313,17 @@ function render(lang) {
       <div class="section-head"><h2>${l('Education', '教育经历')}</h2></div>
       <div class="school">
         <img src="assets/ustc.svg" alt="">
-        <div><h3>${ext(me.ustc, l('University of Science and Technology of China', '中国科学技术大学'))}</h3>
-        <p>${l('Master’s in Computer Technology · Institute of Advanced Technology', '先进技术研究院 · 计算机技术硕士研究生')}</p></div>
+        <div><h3>${ext(me.ustc, ustc)}</h3>
+        <p>${l('Master’s in Computer Technology', '计算机技术硕士研究生')}</p></div>
         <time>${l('Sep 2026 – Present', '2026.09 – 至今')}</time>
       </div>
       <div class="school">
         <img src="assets/hfut.png" alt="">
-        <div><h3>${ext(me.hfut, l('Hefei University of Technology', '合肥工业大学'))}</h3>
+        <div><h3>${ext(me.hfut, hfut)}</h3>
         <p>${l('Bachelor’s in Computer Science and Technology', '计算机科学与技术本科')}</p>
         <p class="awards">${l('National Scholarship · First-class University Scholarship', '国家奖学金 · 校一等奖学金')}</p></div>
         <time>${l('Sep 2022 – Jun 2026', '2022.09 – 2026.06')}</time>
       </div>
-    </section>
-
-    <section id="projects">
-      <div class="section-head"><h2>${l('Open Source', '开源项目')}</h2>${ext(me.github, icon('Github') + 'GitHub ' + icon('ArrowUpRight'), 'subtle')}</div>
-      ${projects
-        .map(
-          ([
-            key,
-            name,
-            desc,
-          ]) => `<a class="project" href="${byId(key).code}" target="_blank" rel="noopener noreferrer">
-        <span class="project-graphic" data-plot="${key}"></span><strong>${name}</strong><span>${desc}</span>${icon('ArrowUpRight')}</a>`,
-        )
-        .join('')}
     </section>
   </main>
 
