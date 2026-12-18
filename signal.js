@@ -4,40 +4,6 @@
   const html = document.documentElement;
   const { sin, cos, PI, max, min, abs, sqrt } = Math;
 
-  // Small, illustrative signal diagrams for the research tour.
-  for (const box of document.querySelectorAll('[data-plot]')) {
-    const kind = box.dataset.plot;
-    let drawing = '';
-    const point = (x, y, r, opacity) =>
-      `<circle cx="${x}" cy="${y}" r="${r}" opacity="${opacity}" fill="currentColor"/>`;
-    const events = kind === 'events';
-    for (let row = 0; row < 3; row++) {
-      const base = 30 + 47 * row;
-      const data = [];
-      for (let i = 0; i <= 100; i++) {
-        const x = 10 + 3.8 * i,
-          k = i * 0.22;
-        const y =
-          base + 13 * sin(k + row * 0.7) + 5 * cos(k * 2.3 + row) + (row - 1) * sin(k * 0.35) * 6;
-        data.push(`${x},${y}`);
-        if (i % 8 === 0) drawing += point(x, base, 1, 0.2);
-        const sample = events
-          ? i % 2
-          : kind === 'irregular'
-            ? (i * i + 7 * row * i + row) % 17 < 4
-            : i % 9 === 0;
-        if (sample) drawing += point(x, y, 3, 0.86 - row * 0.15);
-        if (events) {
-          drawing += point(x, y + 13 * sin(i * 7.53), 1.4, 0.55);
-          drawing += point(x, y - 9 * cos(i * 5.3), 1.6, 0.4);
-        }
-      }
-      if (!events)
-        drawing += `<polyline points="${data.join(' ')}" stroke="currentColor" stroke-width="1.6" fill="none" opacity="${kind === 'irregular' ? 0.28 : 0.95 - row * 0.23}"/>`;
-    }
-    box.innerHTML = `<svg aria-hidden="true" viewBox="0 0 400 155">${drawing}</svg>`;
-  }
-
   const canvas = $('#field'),
     ctx = canvas.getContext('2d');
   const control = $('#motion'),

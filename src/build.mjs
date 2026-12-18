@@ -43,24 +43,11 @@ const citation = (p) => {
     '\n}'
   );
 };
-const zen =
-  '<svg class="wavelet" viewBox="0 0 96 24" aria-hidden="true">' +
-  [3, 5, 8, 5, 12, 18, 10, 6, 15, 22, 14, 8, 16, 11, 4, 9, 5, 12, 18, 10, 5, 8, 4, 2]
-    .map(
-      (h, i) => `<rect x="${4 * i}" y="${12 - h / 2}" width="2" height="${h}" rx="1" style="--i:${i}"/>`,
-    )
-    .join('') +
-  '</svg>';
-
 function render(lang) {
   const zh = lang === 'zh';
   const l = (en, cn) => (zh ? cn : en);
   const labels = {
     close: l('Close', '关闭'),
-    next: l('Next', '下一页'),
-    prev: l('Previous', '上一页'),
-    pause: l('Pause', '暂停'),
-    play: l('Play', '播放'),
     light: l('Light mode', '浅色模式'),
     dark: l('Dark mode', '深色模式'),
     copy: l('Copy email', '复制邮箱'),
@@ -71,7 +58,6 @@ function render(lang) {
     resume: l('Play motion', '播放动画'),
     news: l('All news', '全部动态'),
     less: l('Show less', '收起动态'),
-    intro: l('Meet me', '认识我'),
     email: l('Email', '电子邮箱'),
   };
   const top = l('Back to top', '返回顶部');
@@ -196,36 +182,6 @@ function render(lang) {
         <template class="citation">${citation(p)}</template>
       </div>
     </article>`;
-  const slides = [
-    [me[lang], bio[0], 'assets/haoyi.jpg', l('Hefei, China', '中国 · 合肥')],
-    [
-      l('Between observations', '观测之间'),
-      l(
-        'What can the gaps between measurements tell us? In MorITS, the schedule of observations helps determine how a model reads the data.',
-        '两次测量之间的空白能告诉我们什么？在 MorITS 中，我们让观测时刻和缺失模式共同决定模型如何处理数据。',
-      ),
-      'irregular',
-      'MorITS · ICLR 2027',
-    ],
-    [
-      l('Changing rhythms', '变化的节律'),
-      l(
-        'In PMSC and TFNS, we study how recurring patterns interact with less predictable changes in a signal.',
-        '在 PMSC 和 TFNS 中，我们研究重复出现的规律和更难预测的信号变化如何相互作用。',
-      ),
-      'periodic',
-      'PMSC · AAAI 2027  /  TFNS · NeurIPS 2026',
-    ],
-    [
-      l('Beyond the frame', '帧与帧之间'),
-      l(
-        'During my undergraduate studies at Hefei University of Technology, I used event cameras to restore distorted video and make blurred text readable.',
-        '在合肥工业大学读本科时，我用事件相机复原受大气湍流干扰的视频，让模糊的文字重新变得清晰。',
-      ),
-      'events',
-      'EvTSR · AAAI 2026  /  EvTurM · IEEE SPL',
-    ],
-  ];
   const ctrl = (id, ic, txt) =>
     `<button id="${id}" class="circle" aria-label="${txt}" title="${txt}">${icon(ic)}</button>`;
   const close = `<button class="circle dismiss" aria-label="${labels.close}" title="${labels.close}">${icon('X')}</button>`;
@@ -299,7 +255,6 @@ function render(lang) {
           <a href="#research" data-category="all"><span>${icon('BookOpen')}${l('Papers', '论文')}</span><b>${papers.length}</b></a>
           <a href="#research" data-category="first"><span>${icon('GraduationCap')}${l('First author', '第一作者')}</span><b>${papers.filter((p) => p.authors[0] === me.en).length}</b></a>
         </div>
-        <button id="meet" aria-haspopup="dialog"><span>${icon('Play')}</span>${labels.intro}${zen}<time>0:24</time></button>
       </div>
       <div class="bio">
         <h1 id="name"><span>Haoyi Zhao</span><span lang="zh-CN">赵豪宜</span><button id="copy-name" title="${labels.copyName}" aria-label="${labels.copyName}">${icon('Copy')}${icon('Check')}</button></h1>
@@ -353,21 +308,6 @@ function render(lang) {
   <dialog id="cite" aria-labelledby="bib-name">
     <div class="bar"><h3 id="bib-name">BibTeX</h3>${close}</div><pre></pre>
     <button id="copy-bib" class="solid">${icon('Copy')}${icon('Check')}<span>${l('Copy BibTeX', '复制 BibTeX')}</span></button>
-  </dialog>
-  <dialog id="story" aria-label="${labels.intro}">
-    <div class="segments">${slides.map(() => '<i></i>').join('')}</div>
-    <div class="bar"><strong>${labels.intro}</strong><span class="counter"></span>${close}</div>
-    ${slides
-      .map(
-        ([title, body, media, meta]) => `<section class="slide" hidden>
-      ${media.includes('.') ? `<img alt="${me[lang]}" src="${media}">` : `<div data-plot="${media}"></div>`}
-      <div class="eyebrow">${meta}</div><h2>${title}</h2><p>${body}</p>
-    </section>`,
-      )
-      .join('')}
-    <div class="story-controls">
-      ${ctrl('prev', 'ArrowLeft', labels.prev)}<button id="pause" class="circle" aria-label="${labels.pause}">${icon('Pause')}${icon('Play')}${icon('RotateCcw')}</button>${ctrl('next', 'ArrowRight', labels.next)}
-    </div>
   </dialog>
   <div id="status" role="status"></div>
   <script id="labels" type="application/json">${JSON.stringify(labels)}</script>

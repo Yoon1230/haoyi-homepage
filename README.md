@@ -15,15 +15,15 @@
 ## 更新内容
 
 - 联系方式、双语简介、论文信息、作者顺序、摘要与配图路径在 [src/profile.mjs](src/profile.mjs)。
-- 动态、教育经历和研究介绍在 [src/build.mjs](src/build.mjs)。论文数量与第一作者数量从论文列表生成。
+- 动态和教育经历在 [src/build.mjs](src/build.mjs)。论文数量与第一作者数量从论文列表生成。
 - 修改上述文件后，运行 `node src/build.mjs` 重新生成两个 HTML 文件。请将生成结果与源文件一起提交。
-- [style.css](style.css) 控制排版和配色，[app.js](app.js) 控制导航、筛选、图片查看器和引用复制，[signal.js](signal.js) 绘制字符鲸与信号示意图。
+- [style.css](style.css) 控制排版和配色，[app.js](app.js) 控制导航、筛选、图片查看器和引用复制，[signal.js](signal.js) 绘制字符鲸。
 - [tests/site.cjs](tests/site.cjs) 使用 Playwright 检查中英文布局、链接、筛选、弹窗和复制功能。测试可在安装 Playwright 和 Chromium 后运行 `node tests/site.cjs`。可通过 `CHROME_BIN` 指定本机 Chrome 路径，也可设置 `SITE_BASE` 测试本地服务。
 
 ## 内容与素材
 
 - MorITS 的作者顺序和框架图来自论文原稿。PMSC 的作者顺序与框架图来自作者提供的 OpenReview 截图。两项录用由作者确认。BibTeX 按现有资料生成，正式出版后可补充页码和 DOI。
 - 旧论文、头像、教育经历与荣誉沿用原主页。
-- 页面布局与交互参考 [Rongsheng Wang 的个人主页](https://w-r-s.github.io/)。动画及页面代码独立实现。研究介绍中的曲线用于演示，不表示实验数据。
+- 页面布局与交互参考 [Rongsheng Wang 的个人主页](https://w-r-s.github.io/)。动画及页面代码独立实现。
 - 学校标识来自 [USTC](https://en.wikipedia.org/wiki/File:Logo_of_University_of_Science_and_Technology_of_China.svg) 与 [HFUT](https://en.wikipedia.org/wiki/File:Hefei_University_of_Technology_logo.png) 的校徽资料，权利归相应学校所有。
-- [Outfit 字体许可](assets/fonts/OFL.txt) · [Lucide 图标许可](assets/Lucide-LICENSE.txt)。GitHub 标志归 GitHub 所有。
+- [Inter 字体许可](assets/fonts/Inter-OFL.txt) · [Outfit 字体许可](assets/fonts/OFL.txt) · [Lucide 图标许可](assets/Lucide-LICENSE.txt)。GitHub 标志归 GitHub 所有。

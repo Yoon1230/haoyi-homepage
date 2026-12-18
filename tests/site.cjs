@@ -58,8 +58,13 @@ async function test(browser) {
     const { biography } = await import('../src/profile.mjs');
     const text = biography[language === 'zh' ? 'zh' : 'en'];
     assert.deepEqual(await page.locator('.bio p').allTextContents(), text);
-    const slides = await page.locator('#story .slide p').allTextContents();
-    assert.equal(slides[0], text[0]);
+    assert.equal(await count('#meet, #story, .wavelet'), 0);
+    assert.doesNotMatch(await page.content(), /Meet me|认识我|0:24/);
+    assert.ok(
+      await page.evaluate(() =>
+        Array.from(document.fonts).some((f) => f.family === 'Inter' && f.status === 'loaded'),
+      ),
+    );
     const pitch =
       language === 'zh'
         ? /搜广推.*欢迎内推/
@@ -86,16 +91,7 @@ async function test(browser) {
     ]) {
       await page.setViewportSize({ width, height: 844 });
       const overflow = await page.evaluate(() => {
-        const boxes = [
-          'nav',
-          '.badges',
-          '.filters',
-          '#name',
-          '.address',
-          '#meet',
-          '.profile',
-          '.paper-info',
-        ];
+        const boxes = ['nav', '.badges', '.filters', '#name', '.address', '.profile', '.paper-info'];
         return [
           ...(document.documentElement.scrollWidth > innerWidth ? ['page'] : []),
           ...boxes.filter((s) => {
@@ -118,16 +114,6 @@ async function test(browser) {
       await page.evaluate(() => window.lastCopied),
       await page.locator('.address a').textContent(),
     );
-    await click('#meet');
-    assert.equal(await count('#story[open]'), 1);
-    await click('#pause');
-    await page.keyboard.press('ArrowRight');
-    assert.equal(await page.locator('.counter').textContent(), '2 / 4');
-    await click('#pause');
-    await click('#next');
-    await click('#prev');
-    await page.keyboard.press('Escape');
-    assert.equal(await count('dialog[open]'), 0);
     await click('#toggle-news');
     assert.equal(await count('#news-items li:visible'), 7);
     await click('#toggle-news');
