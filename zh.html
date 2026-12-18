@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>赵豪宜 · Haoyi Zhao | USTC</title>
+  <meta name="description" content="赵豪宜，中国科学技术大学先进技术研究院硕士研究生，研究时间序列预测与事件视觉。">
+  <meta name="author" content="Haoyi Zhao">
+  <meta property="og:title" content="Haoyi Zhao · 赵豪宜">
+  <meta property="og:description" content="赵豪宜，中国科学技术大学先进技术研究院硕士研究生，研究时间序列预测与事件视觉。">
+  <meta property="og:type" content="profile">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="./index.html">
+  <link rel="alternate" hreflang="zh" href="./zh.html">
+  <link rel="stylesheet" href="style.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('hz-theme')||'light'}catch{}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Haoyi Zhao","alternateName":"赵豪宜","affiliation":{"@type":"CollegeOrUniversity","name":"University of Science and Technology of China"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Hefei University of Technology"},"sameAs":["https://github.com/Yoon1230","https://openreview.net/profile?id=~Haoyi_Zhao3"],"knowsAbout":["Time series forecasting","Event-based vision"],"subjectOf":[{"@type":"ScholarlyArticle","name":"MorITS: Morphology-Aware Modeling for Irregular Time Series Forecasting","url":"https://openreview.net/forum?id=ZIfKzboCqr"},{"@type":"ScholarlyArticle","name":"PMSC: Periodicity-Guided Multi-Resolution Spectral Coupling for Time Series Forecasting","url":"https://openreview.net/forum?id=lOtdYRh3FP"},{"@type":"ScholarlyArticle","name":"Time–Frequency Non-Stationary Modeling for Multivariate Time Series Forecasting","url":"https://openreview.net/forum?id=ToQ5pSsGvK"},{"@type":"ScholarlyArticle","name":"Event-Guided Scene Text Image Super-Resolution","url":"https://openreview.net/forum?id=YOrxqpVsJ5"},{"@type":"ScholarlyArticle","name":"Event-Based Dynamic Turbulence Mitigation","url":"https://doi.org/10.1109/LSP.2025.3648967"}]}}</script>
+  <script defer src="app.js"></script>
+  <script defer src="signal.js"></script>
+</head>
+<body>
+  <a class="skip" href="#about">跳转到正文</a>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="scroll-meter" aria-hidden="true"></div>
+  <header>
+    <a href="#about" class="mark" aria-label="返回顶部"><canvas id="knot" width="144" height="144" aria-hidden="true"></canvas></a>
+    <nav class="glass" aria-label="页面导航">
+      <a href="#about" aria-current="location">关于</a><a href="#research" >研究</a><a href="#education" >教育</a><a href="#projects" >项目</a>
+    </nav>
+    <div class="preferences glass">
+      <a class="language" href="index.html" lang="en" aria-label="English" title="English">EN</a>
+      <button id="theme" aria-label="深色模式"><svg aria-hidden="true" class="icon Moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg aria-hidden="true" class="icon Sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section id="about" aria-labelledby="name">
+      <div class="profile">
+        <div class="photo">
+          <div id="portrait"><img src="assets/haoyi.jpg" fetchpriority="high" alt="赵豪宜" width="924" height="924"></div>
+          <div class="social">
+            <a href="mailto:haoyizhao@mail.ustc.edu.cn" target="_blank" rel="noopener noreferrer" aria-label="电子邮箱" data-tip="电子邮箱"><svg aria-hidden="true" class="icon Mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></a><a href="https://github.com/Yoon1230" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-tip="GitHub"><svg aria-hidden="true" class="icon Github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.4 3.3 1.2a11 11 0 0 1 6 0c2.2-1.6 3.2-1.2 3.2-1.2.7 1.7.3 2.9.2 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg></a><a href="https://openreview.net/profile?id=~Haoyi_Zhao3" target="_blank" rel="noopener noreferrer" aria-label="OpenReview" data-tip="OpenReview"><svg aria-hidden="true" class="icon BookOpen" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></a><a href="https://dblp.org/pid/244/7578" target="_blank" rel="noopener noreferrer" aria-label="DBLP" data-tip="DBLP"><svg aria-hidden="true" class="icon LibraryBig" viewBox="0 0 24 24"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg></a>
+          </div>
+        </div>
+        <div class="address"><a href="mailto:haoyizhao@mail.ustc.edu.cn">haoyizhao@mail.ustc.edu.cn</a><button id="copy-mail" title="复制邮箱" aria-label="复制邮箱"><svg aria-hidden="true" class="icon Copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg aria-hidden="true" class="icon Check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></button></div>
+        <div class="badges">
+          <a href="#research" data-category="all"><span><svg aria-hidden="true" class="icon BookOpen" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>论文</span><b>5</b></a>
+          <a href="#research" data-category="first"><span><svg aria-hidden="true" class="icon GraduationCap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>第一作者</span><b>3</b></a>
+        </div>
+        <button id="meet" aria-haspopup="dialog"><span><svg aria-hidden="true" class="icon Play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>认识我<svg class="wavelet" viewBox="0 0 96 24" aria-hidden="true"><rect x="0" y="10.5" width="2" height="3" rx="1" style="--i:0"/><rect x="4" y="9.5" width="2" height="5" rx="1" style="--i:1"/><rect x="8" y="8" width="2" height="8" rx="1" style="--i:2"/><rect x="12" y="9.5" width="2" height="5" rx="1" style="--i:3"/><rect x="16" y="6" width="2" height="12" rx="1" style="--i:4"/><rect x="20" y="3" width="2" height="18" rx="1" style="--i:5"/><rect x="24" y="7" width="2" height="10" rx="1" style="--i:6"/><rect x="28" y="9" width="2" height="6" rx="1" style="--i:7"/><rect x="32" y="4.5" width="2" height="15" rx="1" style="--i:8"/><rect x="36" y="1" width="2" height="22" rx="1" style="--i:9"/><rect x="40" y="5" width="2" height="14" rx="1" style="--i:10"/><rect x="44" y="8" width="2" height="8" rx="1" style="--i:11"/><rect x="48" y="4" width="2" height="16" rx="1" style="--i:12"/><rect x="52" y="6.5" width="2" height="11" rx="1" style="--i:13"/><rect x="56" y="10" width="2" height="4" rx="1" style="--i:14"/><rect x="60" y="7.5" width="2" height="9" rx="1" style="--i:15"/><rect x="64" y="9.5" width="2" height="5" rx="1" style="--i:16"/><rect x="68" y="6" width="2" height="12" rx="1" style="--i:17"/><rect x="72" y="3" width="2" height="18" rx="1" style="--i:18"/><rect x="76" y="7" width="2" height="10" rx="1" style="--i:19"/><rect x="80" y="9.5" width="2" height="5" rx="1" style="--i:20"/><rect x="84" y="8" width="2" height="8" rx="1" style="--i:21"/><rect x="88" y="10" width="2" height="4" rx="1" style="--i:22"/><rect x="92" y="11" width="2" height="2" rx="1" style="--i:23"/></svg><time>0:24</time></button>
+      </div>
+      <div class="bio">
+        <h1 id="name"><span>Haoyi Zhao</span><span lang="zh-CN">赵豪宜</span><button id="copy-name" title="复制中文名" aria-label="复制中文名"><svg aria-hidden="true" class="icon Copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg aria-hidden="true" class="icon Check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></button></h1>
+        <p>我目前在<a href="https://www.ustc.edu.cn/" target="_blank" rel="noopener noreferrer" class=""><span class="school-first"><img class="seal" alt="" src="assets/ustc.svg">中国科学技术大学</span></a>先进技术研究院攻读计算机技术硕士学位，主要研究<strong>时间序列预测</strong>。</p>
+        <p>两次测量间隔的长短，能告诉我们什么？当信号的节律发生变化，哪些规律还能用来预测未来？围绕这两个问题，我近期的工作包括 <a class="paper-jump" href="#morits">MorITS</a>、<a class="paper-jump" href="#pmsc">PMSC</a> 和 <a class="paper-jump" href="#tfns">TFNS</a>。</p>
+        <p>我本科毕业于<a href="https://www.hfut.edu.cn/" target="_blank" rel="noopener noreferrer" class=""><span class="school-first"><img class="seal" alt="" src="assets/hfut.png">合肥工业大学</span></a>计算机科学与技术专业。本科期间，我主要研究<strong>事件视觉</strong>，用事件相机复原受大气湍流干扰的视频，让运动中模糊的文字重新变得清晰。</p>
+      </div>
+    </section>
+
+    <section id="news">
+      <div class="section-head"><h2>近期动态<i class="live" aria-hidden="true"></i></h2>
+      <button id="toggle-news" aria-controls="news-items" aria-expanded="false" class="subtle"><span>全部动态</span> <svg aria-hidden="true" class="icon ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+      <ul id="news-items">
+        <li ><time datetime="2026-12">2026.12</time><div>论文 <a class="paper-jump" href="#morits">MorITS</a> 被 <strong>ICLR 2027</strong> 接收。</div></li>
+        <li ><time datetime="2026-11">2026.11</time><div>论文 <a class="paper-jump" href="#pmsc">PMSC</a> 被 <strong>AAAI 2027</strong> 接收。</div></li>
+        <li ><time datetime="2026-09">2026.09</time><div>论文 <a class="paper-jump" href="#tfns">TFNS</a> 被 <strong>NeurIPS 2026</strong> 接收。<a href="https://github.com/Yoon1230/TFNS" target="_blank" rel="noopener noreferrer" class="">代码 <svg aria-hidden="true" class="icon ArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></li>
+        <li ><time datetime="2026-09">2026.09</time><div>进入<strong>中国科学技术大学</strong>先进技术研究院攻读硕士学位。</div></li>
+        <li hidden><time datetime="2026-06">2026.06</time><div>从<strong>合肥工业大学</strong>本科毕业。</div></li>
+        <li hidden><time datetime="2026-03">2026.03</time><div>论文 <a class="paper-jump" href="#evtsr">EvTSR</a> 发表于 <strong>AAAI 2026</strong>。</div></li>
+        <li hidden><time datetime="2025-12">2025.12</time><div>论文 <a class="paper-jump" href="#evturm">EvTurM</a> 在线发表于 <strong>IEEE Signal Processing Letters</strong>。</div></li>
+      </ul>
+    </section>
+
+    <section id="research">
+      <div class="section-head"><h2>学术论文</h2>
+        <a href="https://openreview.net/profile?id=~Haoyi_Zhao3" target="_blank" rel="noopener noreferrer" class="subtle"><svg aria-hidden="true" class="icon BookOpen" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>OpenReview <svg aria-hidden="true" class="icon ArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+      <div class="filters glass" aria-label="筛选论文" role="group">
+        <button data-filter="all" aria-pressed="true">全部<sup>5</sup></button><button data-filter="time" aria-pressed="false">时间序列<sup>3</sup></button><button data-filter="vision" aria-pressed="false">事件视觉<sup>2</sup></button><button data-filter="first" aria-pressed="false">第一作者<sup>3</sup></button>
+      </div>
+      <div id="papers">
+    <article class="paper" id="morits" data-tags="all time first">
+      <button class="diagram" aria-label="放大图片 · MorITS" data-figure="morits" aria-haspopup="dialog">
+        <img src="assets/figures/morits.png" loading="lazy" alt="MorITS 框架图">
+        <span><svg aria-hidden="true" class="icon Expand" viewBox="0 0 24 24"><path d="m15 15 6 6"/><path d="m15 9 6-6"/><path d="M21 16v5h-5"/><path d="M21 8V3h-5"/><path d="M3 16v5h5"/><path d="m3 21 6-6"/><path d="M3 8V3h5"/><path d="M9 9 3 3"/></svg></span>
+      </button>
+      <div class="paper-info">
+        <h3><a href="https://openreview.net/forum?id=ZIfKzboCqr" target="_blank" rel="noopener noreferrer" class="">MorITS: Morphology-Aware Modeling for Irregular Time Series Forecasting</a> <span class="venue">ICLR 2027</span></h3>
+        <p class="authors"><b><img class="byline-avatar" src="assets/haoyi.jpg" width="16" height="16" alt="">Haoyi Zhao</b>, Yishan Jiang, Jiqian Yang, Ji Chang, Dawei Ma, Wenjun Lv</p>
+        <div class="resources">
+          <a href="https://openreview.net/pdf?id=ZIfKzboCqr" target="_blank" rel="noopener noreferrer" class=""><svg aria-hidden="true" class="icon FileText" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>PDF</a>
+          <a href="https://openreview.net/forum?id=ZIfKzboCqr" target="_blank" rel="noopener noreferrer" class=""><svg aria-hidden="true" class="icon BookOpen" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>OpenReview</a>
+
+
+          <button class="bib" data-bib="morits" aria-haspopup="dialog"><svg aria-hidden="true" class="icon Quote" viewBox="0 0 24 24"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>BibTeX</button>
+        </div>
+        <p class="summary">MorITS 根据观测时刻与缺失模式选择适合各时间片段的专家，并调节片段之间的信息传递。</p>
+        <template class="citation">@inproceedings{zhao2027morits,
+  title = {{MorITS: Morphology-Aware Modeling for Irregular Time Series Forecasting}},
+  author = {Haoyi Zhao and Yishan Jiang and Jiqian Yang and Ji Chang and Dawei Ma and Wenjun Lv},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027},
+  url = {https://openreview.net/forum?id=ZIfKzboCqr}
+}</template>
+      </div>
+    </article>
+
+    <article class="paper" id="pmsc" data-tags="all time">
+      <button class="diagram" aria-label="放大图片 · PMSC" data-figure="pmsc" aria-haspopup="dialog">
+        <img src="assets/figures/pmsc.png" loading="lazy" alt="PMSC 框架图">
+        <span><svg aria-hidden="true" class="icon Expand" viewBox="0 0 24 24"><path d="m15 15 6 6"/><path d="m15 9 6-6"/><path d="M21 16v5h-5"/><path d="M21 8V3h-5"/><path d="M3 16v5h5"/><path d="m3 21 6-6"/><path d="M3 8V3h5"/><path d="M9 9 3 3"/></svg></span>
+      </button>
+      <div class="paper-info">
+        <h3><a href="https://openreview.net/forum?id=lOtdYRh3FP" target="_blank" rel="noopener noreferrer" class="">PMSC: Periodicity-Guided Multi-Resolution Spectral Coupling for Time Series Forecasting</a> <span class="venue">AAAI 2027</span></h3>
+        <p class="authors">Yishan Jiang, <b><img class="byline-avatar" src="assets/haoyi.jpg" width="16" height="16" alt="">Haoyi Zhao</b>, Ji Chang, Zerui Li, Yuling Li, Wenjun Lv</p>
+        <div class="resources">
+          <a href="https://openreview.net/pdf?id=lOtdYRh3FP" target="_blank" rel="noopener noreferrer" class=""><svg aria-hidden="true" class="icon FileText" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>PDF</a>
+          <a href="https://openreview.net/forum?id=lOtdYRh3FP" target="_blank" rel="noopener noreferrer" class=""><svg aria-hidden="true" class="icon BookOpen" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>OpenReview</a>
+
+
+          <button class="bib" data-bib="pmsc" aria-haspopup="dialog"><svg aria-hidden="true" class="icon Quote" viewBox="0 0 24 24"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>BibTeX</button>
+        </div>
+        <p class="summary">PMSC 将时间序列分解为周期与非周期成分，利用周期频谱引导多个分辨率下的非周期信号预测。</p>
+        <template class="citation">@inproceedings{jiang2027pmsc,
+  title = {{PMSC: Periodicity-Guided Multi-Resolution Spectral Coupling for Time Series Forecasting}},
+  author = {Yishan Jiang and Haoyi Zhao and Ji Chang and Zerui Li and Yuling Li and Wenjun Lv},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year = {2027},
+  url = {https://openreview.net/forum?id=lOtdYRh3FP}
+}</template>
+      </div>
+    </article>
+
+    <article class="paper" id="tfns" data-tags="all time first">
+      <button class="diagram" aria-label="放大图片 · TFNS" data-figure="tfns" aria-haspopup="dialog">
+        <img src="assets/figures/tfns-framework.png" loading="lazy" alt="TFNS 框架图">
+        <span><svg aria-hidden="true" class="icon Expand" viewBox="0 0 24 24"><path d="m15 15 6 6"/><path d="m15 9 6-6"/><path d="M21 16v5h-5"/><path d="M21 8V3h-5"/><path d="M3 16v5h5"/><path d="m3 21 6-6"/><path d="M3 8V3h5"/><path d="M9 9 3 3"/></svg></span>
+      </button>
+      <div class="paper-info">
+        <h3><a href="https://openreview.net/forum?id=ToQ5pSsGvK" target="_blank" rel="noopener noreferrer" class="">Time–Frequency Non-Stationary Modeling for Multivariate Time Series Forecasting</a> <span class="venue">NeurIPS 2026</span></h3>
+        <p class="authors"><b><img class="byline-avatar" src="assets/haoyi.jpg" width="16" height="16" alt="">Haoyi Zhao</b>, Yishan Jiang, Ji Chang, Jiqian Yang, Dawei Ma, Wenjun Lv</p>
+        <div class="resources">
+          <a href="https://openreview.net/pdf?id=ToQ5pSsGvK" target="_blank" rel="noopener noreferrer" class=""><svg aria-hidden="true" class="icon FileText" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>PDF</a>
+          <a href="https://openreview.net/forum?id=ToQ5pSsGvK" target="_blank" rel="noopener noreferrer" class=""><svg aria-hidden="true" class="icon BookOpen" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>OpenReview</a>
+          <a href="https://github.com/Yoon1230/TFNS" target="_blank" rel="noopener noreferrer" class=""><svg aria-hidden="true" class="icon Github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.4 3.3 1.2a11 11 0 0 1 6 0c2.2-1.6 3.2-1.2 3.2-1.2.7 1.7.3 2.9.2 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg>代码</a>
+
+          <button class="bib" data-bib="tfns" aria-haspopup="dialog"><svg aria-hidden="true" class="icon Quote" viewBox="0 0 24 24"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>BibTeX</button>
+        </div>
+        <p class="summary">TFNS 估计非平稳信号中不同频率的可信度，据此融合时域与频域特征，联合预测多个变量。</p>
+        <template class="citation">@inproceedings{zhao2026tfns,
+  title = {{Time–Frequency Non-Stationary Modeling for Multivariate Time Series Forecasting}},
+  author = {Haoyi Zhao and Yishan Jiang and Ji Chang and Jiqian Yang and Dawei Ma and Wenjun Lv},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year = {2026},
+  url = {https://openreview.net/forum?id=ToQ5pSsGvK}
+}</template>
+      </div>
+    </article>
+
+    <article class="paper" id="evtsr" data-tags="all vision">
+      <button class="diagram" aria-label="放大图片 · EvTSR" data-figure="evtsr" aria-haspopup="dialog">
+        <img src="assets/figures/evtsr-framework.png" loading="lazy" alt="EvTSR 框架图">
+        <span><svg aria-hidden="true" class="icon Expand" viewBox="0 0 24 24"><path d="m15 15 6 6"/><path d="m15 9 6-6"/><path d="M21 16v5h-5"/><path d="M21 8V3h-5"/><path d="M3 16v5h5"/><path d="m3 21 6-6"/><path d="M3 8V3h5"/><path d="M9 9 3 3"/></svg></span>
+      </button>
+      <div class="paper-info">
+        <h3><a href="https://openreview.net/forum?id=YOrxqpVsJ5" target="_blank" rel="noopener noreferrer" class="">Event-Guided Scene Text Image Super-Resolution</a> <span class="venue">AAAI 2026</span></h3>
+        <p class="authors">Zihan Qi, Zeyu Xiao, <b><img class="byline-avatar" src="assets/haoyi.jpg" width="16" height="16" alt="">Haoyi Zhao</b>, Yang Zhao, Feng Xue, Wei Jia</p>
+        <div class="resources">
+          <a href="https://openreview.net/pdf?id=YOrxqpVsJ5" target="_blank" rel="noopener noreferrer" class=""><svg aria-hidden="true" class="icon FileText" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>PDF</a>
+          <a href="https://openreview.net/forum?id=YOrxqpVsJ5" target="_blank" rel="noopener noreferrer" class=""><svg aria-hidden="true" class="icon BookOpen" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>OpenReview</a>
+          <a href="https://github.com/codes81/EVTSR" target="_blank" rel="noopener noreferrer" class=""><svg aria-hidden="true" class="icon Github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.4 3.3 1.2a11 11 0 0 1 6 0c2.2-1.6 3.2-1.2 3.2-1.2.7 1.7.3 2.9.2 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg>代码</a>
+          <a href="https://doi.org/10.1609/aaai.v40i10.37801" target="_blank" rel="noopener noreferrer" class=""><svg aria-hidden="true" class="icon ArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>DOI</a>
+          <button class="bib" data-bib="evtsr" aria-haspopup="dialog"><svg aria-hidden="true" class="icon Quote" viewBox="0 0 24 24"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>BibTeX</button>
+        </div>
+        <p class="summary">EvTSR 结合事件相机捕捉的细节与文字语义，恢复低照度或高速运动场景中难以辨认的文字。</p>
+        <template class="citation">@inproceedings{qi2026evtsr,
+  title = {{Event-Guided Scene Text Image Super-Resolution}},
+  author = {Zihan Qi and Zeyu Xiao and Haoyi Zhao and Yang Zhao and Feng Xue and Wei Jia},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume = {40},
+  number = {10},
+  pages = {8502--8510},
+  year = {2026},
+  doi = {10.1609/aaai.v40i10.37801},
+  url = {https://openreview.net/forum?id=YOrxqpVsJ5}
+}</template>
+      </div>
+    </article>
+
+    <article class="paper" id="evturm" data-tags="all vision first">
+      <button class="diagram" aria-label="放大图片 · EvTurM" data-figure="evturm" aria-haspopup="dialog">
+        <img src="assets/figures/evturm-cover.png" loading="lazy" alt="EvTurM 框架图">
+        <span><svg aria-hidden="true" class="icon Expand" viewBox="0 0 24 24"><path d="m15 15 6 6"/><path d="m15 9 6-6"/><path d="M21 16v5h-5"/><path d="M21 8V3h-5"/><path d="M3 16v5h5"/><path d="m3 21 6-6"/><path d="M3 8V3h5"/><path d="M9 9 3 3"/></svg></span>
+      </button>
+      <div class="paper-info">
+        <h3><a href="https://doi.org/10.1109/LSP.2025.3648967" target="_blank" rel="noopener noreferrer" class="">Event-Based Dynamic Turbulence Mitigation</a> <span class="venue">IEEE SPL 2026</span></h3>
+        <p class="authors"><b><img class="byline-avatar" src="assets/haoyi.jpg" width="16" height="16" alt="">Haoyi Zhao</b>, Zeyu Xiao, Zihan Qi, Yang Zhao, Wei Jia</p>
+        <div class="resources">
+          <a href="assets/Event-Based_Dynamic_Turbulence_Mitigation.pdf" target="_blank" rel="noopener noreferrer" class=""><svg aria-hidden="true" class="icon FileText" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>PDF</a>
+
+          <a href="https://github.com/yoon670/EvTurM" target="_blank" rel="noopener noreferrer" class=""><svg aria-hidden="true" class="icon Github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.4 3.3 1.2a11 11 0 0 1 6 0c2.2-1.6 3.2-1.2 3.2-1.2.7 1.7.3 2.9.2 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg>代码</a>
+          <a href="https://doi.org/10.1109/LSP.2025.3648967" target="_blank" rel="noopener noreferrer" class=""><svg aria-hidden="true" class="icon ArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>DOI</a>
+          <button class="bib" data-bib="evturm" aria-haspopup="dialog"><svg aria-hidden="true" class="icon Quote" viewBox="0 0 24 24"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>BibTeX</button>
+        </div>
+        <p class="summary">EvTurM 用事件相机追踪场景运动，减轻大气湍流造成的模糊、几何形变与帧间抖动。</p>
+        <template class="citation">@article{zhao2026evturm,
+  title = {{Event-Based Dynamic Turbulence Mitigation}},
+  author = {Haoyi Zhao and Zeyu Xiao and Zihan Qi and Yang Zhao and Wei Jia},
+  journal = {IEEE Signal Processing Letters},
+  volume = {33},
+  pages = {564--568},
+  year = {2026},
+  doi = {10.1109/LSP.2025.3648967},
+  url = {https://doi.org/10.1109/LSP.2025.3648967}
+}</template>
+      </div>
+    </article></div>
+    </section>
+
+    <section id="education">
+      <div class="section-head"><h2>教育经历</h2></div>
+      <div class="school">
+        <img src="assets/ustc.svg" alt="">
+        <div><h3><a href="https://www.ustc.edu.cn/" target="_blank" rel="noopener noreferrer" class="">中国科学技术大学</a></h3>
+        <p>先进技术研究院 · 计算机技术硕士研究生</p></div>
+        <time>2026.09 – 至今</time>
+      </div>
+      <div class="school">
+        <img src="assets/hfut.png" alt="">
+        <div><h3><a href="https://www.hfut.edu.cn/" target="_blank" rel="noopener noreferrer" class="">合肥工业大学</a></h3>
+        <p>计算机科学与技术本科</p>
+        <p class="awards">国家奖学金 · 校一等奖学金</p></div>
+        <time>2022.09 – 2026.06</time>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-head"><h2>开源项目</h2><a href="https://github.com/Yoon1230" target="_blank" rel="noopener noreferrer" class="subtle"><svg aria-hidden="true" class="icon Github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.4 3.3 1.2a11 11 0 0 1 6 0c2.2-1.6 3.2-1.2 3.2-1.2.7 1.7.3 2.9.2 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg>GitHub <svg aria-hidden="true" class="icon ArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+      <a class="project" href="https://github.com/Yoon1230/TFNS" target="_blank" rel="noopener noreferrer">
+        <span class="project-graphic" data-plot="tfns"></span><strong>TFNS</strong><span>非平稳多变量时间序列预测。</span><svg aria-hidden="true" class="icon ArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="project" href="https://github.com/yoon670/EvTurM" target="_blank" rel="noopener noreferrer">
+        <span class="project-graphic" data-plot="evturm"></span><strong>EvTurM</strong><span>使用事件相机复原受大气湍流影响的视频。</span><svg aria-hidden="true" class="icon ArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="project" href="https://github.com/codes81/EVTSR" target="_blank" rel="noopener noreferrer">
+        <span class="project-graphic" data-plot="evtsr"></span><strong>EvTSR</strong><span>融合图像与事件流，恢复场景文字。</span><svg aria-hidden="true" class="icon ArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+    </section>
+  </main>
+
+  <footer><span>© 2026 赵豪宜</span>
+    <button id="motion"><svg aria-hidden="true" class="icon AudioLines" viewBox="0 0 24 24"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg> <span>暂停动画</span></button>
+    <a href="#about">返回顶部 <svg aria-hidden="true" class="icon ArrowUp" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a>
+  </footer>
+  <dialog id="viewer" aria-labelledby="fig-name">
+    <div class="bar"><h3 id="fig-name"></h3><button id="minus" class="circle" aria-label="缩小" title="缩小"><svg aria-hidden="true" class="icon ZoomOut" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="8" x2="14" y1="11" y2="11"/></svg></button><button id="plus" class="circle" aria-label="放大" title="放大"><svg aria-hidden="true" class="icon ZoomIn" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg></button><button class="circle dismiss" aria-label="关闭" title="关闭"><svg aria-hidden="true" class="icon X" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div class="viewport"><img alt=""></div>
+  </dialog>
+  <dialog id="cite" aria-labelledby="bib-name">
+    <div class="bar"><h3 id="bib-name">BibTeX</h3><button class="circle dismiss" aria-label="关闭" title="关闭"><svg aria-hidden="true" class="icon X" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><pre></pre>
+    <button id="copy-bib" class="solid"><svg aria-hidden="true" class="icon Copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg aria-hidden="true" class="icon Check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>复制 BibTeX</span></button>
+  </dialog>
+  <dialog id="story" aria-label="认识我">
+    <div class="segments"><i></i><i></i><i></i><i></i></div>
+    <div class="bar"><strong>认识我</strong><span class="counter"></span><button class="circle dismiss" aria-label="关闭" title="关闭"><svg aria-hidden="true" class="icon X" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <section class="slide" hidden>
+      <img alt="赵豪宜" src="assets/haoyi.jpg">
+      <div class="eyebrow">中国 · 合肥</div><h2>赵豪宜</h2><p>我在合肥的中国科学技术大学攻读计算机技术硕士学位，研究随时间变化的信号。</p>
+    </section><section class="slide" hidden>
+      <div data-plot="irregular"></div>
+      <div class="eyebrow">MorITS · ICLR 2027</div><h2>观测之间</h2><p>两次测量之间的空白能告诉我们什么？在 MorITS 中，我们让观测时刻和缺失模式共同决定模型如何处理数据。</p>
+    </section><section class="slide" hidden>
+      <div data-plot="periodic"></div>
+      <div class="eyebrow">PMSC · AAAI 2027  /  TFNS · NeurIPS 2026</div><h2>变化的节律</h2><p>在 PMSC 和 TFNS 中，我们研究重复出现的规律和更难预测的信号变化如何相互作用。</p>
+    </section><section class="slide" hidden>
+      <div data-plot="events"></div>
+      <div class="eyebrow">EvTSR · AAAI 2026  /  EvTurM · IEEE SPL</div><h2>帧与帧之间</h2><p>本科期间，我用事件相机记录亮度的快速变化，恢复受湍流干扰的视频和模糊的文字。</p>
+    </section>
+    <div class="story-controls">
+      <button id="prev" class="circle" aria-label="上一页" title="上一页"><svg aria-hidden="true" class="icon ArrowLeft" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button><button id="pause" class="circle" aria-label="暂停"><svg aria-hidden="true" class="icon Pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg><svg aria-hidden="true" class="icon Play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg aria-hidden="true" class="icon RotateCcw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button><button id="next" class="circle" aria-label="下一页" title="下一页"><svg aria-hidden="true" class="icon ArrowRight" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+    </div>
+  </dialog>
+  <div id="status" role="status"></div>
+  <script id="labels" type="application/json">{"close":"关闭","next":"下一页","prev":"上一页","pause":"暂停","play":"播放","light":"浅色模式","dark":"深色模式","copy":"复制邮箱","copyName":"复制中文名","copied":"已复制","failed":"请选择并复制文字","reduce":"暂停动画","resume":"播放动画","news":"全部动态","less":"收起动态","intro":"认识我","email":"电子邮箱"}</script>
+</body>
+</html>

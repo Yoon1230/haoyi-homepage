@@ -1,0 +1,161 @@
+// Run with Node and Playwright. No build tools or test libraries are shipped to visitors.
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const { pathToFileURL } = require('node:url');
+const path = require('node:path');
+const root = process.env.SITE_BASE || pathToFileURL(path.resolve(__dirname, '..') + '/');
+const file = (name) => new URL(name, root).href;
+
+async function test(browser) {
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  page.setDefaultTimeout(6000);
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('requestfailed', (request) => errors.push(request.url()));
+  // Capture clipboard writes in memory so a test never overwrites the desktop clipboard.
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: async (text) => {
+          window.lastCopied = text;
+        },
+      },
+    });
+  });
+  const click = (selector) => page.locator(selector).click();
+  const count = (selector) => page.locator(selector).count();
+  for (const language of ['index', 'zh']) {
+    await page.goto(file(language + '.html'));
+    await page.evaluate(() => document.fonts.ready);
+    const issues = await page.evaluate(async () => {
+      const links = [...document.links].filter((a) => a.getAttribute('href').startsWith('#'));
+      const bad = links.filter((a) => !document.getElementById(a.hash.slice(1))).map((a) => a.href);
+      for (const img of document.images) {
+        if (!img.hasAttribute('src')) continue;
+        img.loading = 'eager';
+        try {
+          await img.decode();
+        } catch {
+          bad.push(img.src);
+        }
+      }
+      return bad;
+    });
+    assert.deepEqual(issues, []);
+    assert.equal(await count('article.paper'), 5);
+    assert.equal(await page.locator('#portrait img').getAttribute('src'), 'assets/haoyi.jpg');
+    assert.match(await page.locator('#morits h3 a').getAttribute('href'), /id=ZIfKzboCqr$/);
+    assert.match(await page.locator('#pmsc h3 a').getAttribute('href'), /id=lOtdYRh3FP$/);
+    assert.match(
+      await page.locator('#pmsc .authors').innerText(),
+      /^Yishan Jiang, Haoyi Zhao, Ji Chang, Zerui Li, Yuling Li, Wenjun Lv$/,
+    );
+    assert.equal(await count('html[data-still]'), 1);
+    for (const width of [
+      320, 360, 375, 390, 428, 480, 555, 560, 700, 731, 768, 820, 950, 951, 1024, 1280, 1440, 1920,
+    ]) {
+      await page.setViewportSize({ width, height: 844 });
+      const overflow = await page.evaluate(() => {
+        const boxes = [
+          'nav',
+          '.badges',
+          '.filters',
+          '#name',
+          '.address',
+          '#meet',
+          '.profile',
+          '.paper-info',
+        ];
+        return [
+          ...(document.documentElement.scrollWidth > innerWidth ? ['page'] : []),
+          ...boxes.filter((s) => {
+            const el = document.querySelector(s);
+            return el.scrollWidth > el.clientWidth + 2;
+          }),
+        ];
+      });
+      assert.deepEqual(overflow, [], language + ' ' + width + 'px ' + overflow);
+    }
+    console.log(language, 'layout checks passed');
+    await page.setViewportSize({ width: language === 'zh' ? 390 : 1366, height: 864 });
+    await click('#theme');
+    assert.equal(await count('html[data-theme=dark]'), 1);
+    await click('#theme');
+    await click('#copy-name');
+    assert.equal(await page.evaluate(() => window.lastCopied), '赵豪宜');
+    await click('#copy-mail');
+    assert.equal(
+      await page.evaluate(() => window.lastCopied),
+      await page.locator('.address a').textContent(),
+    );
+    await click('#meet');
+    assert.equal(await count('#story[open]'), 1);
+    await click('#pause');
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await page.locator('.counter').textContent(), '2 / 4');
+    await click('#pause');
+    await click('#next');
+    await click('#prev');
+    await page.keyboard.press('Escape');
+    assert.equal(await count('dialog[open]'), 0);
+    await click('#toggle-news');
+    assert.equal(await count('#news-items li:visible'), 7);
+    await click('#toggle-news');
+    assert.equal(await count('#news-items li:visible'), 4);
+    await click('[data-category=first]');
+    assert.equal(await count('.paper:visible'), 3);
+    for (const [id, expected] of [
+      ['time', 3],
+      ['first', 3],
+      ['all', 5],
+      ['vision', 2],
+    ]) {
+      await click('[data-filter=' + id + ']');
+      assert.equal(await count('.paper:visible'), expected);
+    }
+    await click('#news-items [href="#pmsc"]');
+    assert.equal(await count('#pmsc:visible'), 1);
+    for (const key of ['morits', 'pmsc', 'tfns', 'evtsr', 'evturm']) {
+      await click('#' + key + ' .diagram');
+      await page.locator('#viewer img').evaluate((img) => img.decode());
+      await click('#plus');
+      assert.ok(await page.locator('.viewport').evaluate((el) => el.scrollWidth > el.clientWidth));
+      await click('#minus');
+      await click('#viewer .dismiss');
+      await click('#' + key + ' .bib');
+      await click('#copy-bib');
+      const citation = await page.evaluate(() => window.lastCopied);
+      assert.match(citation, /Haoyi Zhao/);
+      assert.ok(citation.includes(key));
+      await page.keyboard.press('Escape');
+    }
+    await click('#motion');
+    assert.equal(await count('html[data-still]'), 0);
+    await click('#motion');
+    for (const id of ['education', 'projects', 'research', 'about']) {
+      await click('nav a[href="#' + id + '"]');
+      await page.waitForFunction(
+        (id) => document.querySelector('nav [aria-current]').hash === '#' + id,
+        id,
+      );
+    }
+    await click('.language');
+    await page.waitForURL(file(language === 'zh' ? 'index.html' : 'zh.html'));
+    console.log(language, 'interaction checks passed');
+  }
+  assert.deepEqual(errors, []);
+}
+(async () => {
+  const browser = await chromium.launch({
+    headless: true,
+    executablePath: process.env.CHROME_BIN || undefined,
+  });
+  try {
+    await test(browser);
+  } finally {
+    await browser.close();
+  }
+})().catch((err) => {
+  console.error(err);
+  process.exitCode = 1;
+});
