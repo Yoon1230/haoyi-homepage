@@ -19,6 +19,7 @@
 - 修改上述文件后，运行 `node src/build.mjs` 重新生成两个 HTML 文件。请将生成结果与源文件一起提交。
 - [style.css](style.css) 控制排版和配色，[app.js](app.js) 控制导航、筛选、图片查看器和引用复制，[signal.js](signal.js) 绘制字符鲸。
 - [tests/site.cjs](tests/site.cjs) 使用 Playwright 检查中英文布局、链接、筛选、弹窗和复制功能。测试可在安装 Playwright 和 Chromium 后运行 `node tests/site.cjs`。可通过 `CHROME_BIN` 指定本机 Chrome 路径，也可设置 `SITE_BASE` 测试本地服务。
+- 点击页面两侧的字符鲸会触发加速和气泡。暂停动画后点击，只会出现静态气泡。浏览器标签页图标与主页头像共用 `assets/haoyi.jpg`。
 
 ## 内容与素材
 

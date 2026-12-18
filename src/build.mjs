@@ -202,7 +202,7 @@ function render(lang) {
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${site}assets/haoyi.jpg">
   <link rel="canonical" href="${canonical}">
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/haoyi.jpg" type="image/jpeg">
   <link rel="alternate" hreflang="en" href="${site}">
   <link rel="alternate" hreflang="zh" href="${site}zh.html">
   <link rel="stylesheet" href="style.css">
@@ -231,6 +231,8 @@ function render(lang) {
 <body>
   <a class="skip" href="#about">${l('Skip to content', '跳转到正文')}</a>
   <canvas id="field" aria-hidden="true"></canvas>
+  <button class="whale" hidden aria-label="${l('Make the left whale dive', '让左边的鲸鱼加速游动')}"></button>
+  <button class="whale" hidden aria-label="${l('Make the right whale dive', '让右边的鲸鱼加速游动')}"></button>
   <div class="scroll-meter" aria-hidden="true"></div>
   <header>
     <nav class="glass" aria-label="${l('Page sections', '页面导航')}">

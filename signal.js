@@ -152,7 +152,10 @@
         (p.region === 'flipper' ? (0.036 * sin(phase * 1.12) * abs(p.y)) / 0.24 : 0);
       const x = u - 0.49 - 0.035 * bend * bend * (1 + 0.6 * sway) - z * 0.14;
       const y =
-        p.y * cr - z * sr + 0.065 * bend * bend * sin(phase * 0.8 - 3 * u) + 0.009 * cos(phase + 2 * u);
+        p.y * cr -
+        z * sr +
+        0.065 * bend * bend * sin(phase * 0.8 - 3 * u) +
+        0.009 * cos(phase + 2 * u);
       const px = cx + length * (co * x - si * y),
         py = cy + length * (si * x + co * y);
       ctx.globalAlpha =
@@ -171,6 +174,115 @@
     }
     ctx.globalAlpha = 1;
   }
+  // Hit targets follow the actual body, leaving the rest of the canvas transparent to clicks.
+  const whales = [...document.querySelectorAll('.whale')].map((button, index) => {
+    const w = { button, index, start: -Infinity, beats: 0, bubbles: [] };
+    button.addEventListener('click', () => {
+      if (!paused && time - w.start < 2.7) return;
+      const { cx, cy, angle, length } = w;
+      const x = cx - 0.31 * cos(angle) * length,
+        y = cy - 0.31 * sin(angle) * length;
+      const count = mobile ? 12 : 22;
+      w.bubbles = Array.from({ length: count }, (_, i) => ({
+        x: x + (rand() - 0.5) * length * 0.3,
+        y: y + (rand() - 0.5) * length * 0.22 + (mobile ? scrollY : 0),
+        age: rand() * 0.37,
+        radius: (0.008 + 0.019 * rand()) * length + 0.8,
+        speed: 0.34 + rand() * 0.52,
+        drift: (rand() - 0.5) * 0.96,
+        wobble: i * 3.84,
+      }));
+      w.start = time;
+      if (paused) {
+        // A stationary splash for visitors who have disabled motion.
+        draw();
+        clearTimeout(w.reset);
+        w.reset = setTimeout(() => {
+          w.bubbles = [];
+          w.start = -Infinity;
+          draw();
+        }, 900);
+      }
+    });
+    return w;
+  });
+  function splash(w, elapsed) {
+    if (!w.bubbles.length) return;
+    if (elapsed > 1.9) {
+      w.bubbles = [];
+      return;
+    }
+    const length = w.length;
+    ctx.save();
+    for (const p of w.bubbles) {
+      const t = p.age + (paused ? 0.16 : elapsed);
+      if (t >= 1.9) continue;
+      const r = p.radius * (0.78 + 0.44 * t);
+      const x = p.x + length * (p.drift * t + 0.034 * sin(t * 6 + p.wobble));
+      const y = p.y - length * p.speed * t * 0.65 - (mobile ? scrollY : 0);
+      ctx.globalAlpha = 0.85 * (1 - t / 1.9);
+      ctx.lineWidth = mobile ? 0.9 : 1.25;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, 2 * PI);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x - r * 0.28, y - r * 0.32, max(0.55, r * 0.18), 0, 2 * PI);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+  function swim(w, cx, cy, length, angle, phase, opacity) {
+    const { button, index } = w;
+    const elapsed = time - w.start;
+    const dashing = !paused && elapsed < 2.7;
+    if (!paused && !dashing && Number.isFinite(w.start)) {
+      w.beats += 4 * PI;
+      w.start = -Infinity;
+    }
+    phase += w.beats;
+    const sign = index ? 1 : -1;
+    if (dashing) {
+      // One continuous lap, accelerating into a dive and gliding back from the far edge.
+      const t = elapsed / 2.7;
+      const u = t * t * (3 - 2 * t);
+      const beat = sin(PI * t);
+      const top = mobile ? 73 - scrollY : 0;
+      const bottom = mobile ? 294 - scrollY : H;
+      const above = top - length * 0.62;
+      const lap = bottom - top + length * 1.24;
+      cy = above + ((cy - above + sign * u * lap + lap) % lap);
+      cx += sign * sin(2 * PI * u) * length * 0.135;
+      angle += beat * (PI / 2 + PI * index - angle + 0.15 * cos(2 * PI * u));
+      phase += 4 * PI * u;
+      opacity = min(1, opacity * (1 + beat * 0.6));
+    }
+    const hovered = button.matches(':hover,:focus-visible');
+    if (hovered && !paused) opacity = min(1, opacity * 1.32);
+    Object.assign(w, { cx, cy, length, angle });
+    const width = min(mobile ? W : pad * 0.85, max(42, length * 0.44)),
+      height = length * 1.05;
+    button.hidden = false;
+    button.style.width = width + 'px';
+    button.style.height = height + 'px';
+    button.style.transform =
+      'translate(' +
+      (cx - width / 2) +
+      'px,' +
+      (cy - height / 2) +
+      'px) rotate(' +
+      (angle - PI / 2) +
+      'rad)';
+    button.toggleAttribute('data-swimming', dashing);
+    if (mobile && dashing) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 73 - scrollY, W, 221);
+      ctx.clip();
+    }
+    whale(cx, cy, length, angle, phase, opacity);
+    if (mobile && dashing) ctx.restore();
+    splash(w, elapsed);
+  }
   function draw() {
     ctx.clearRect(0, 0, W, H);
     const dark = html.dataset.theme === 'dark';
@@ -188,14 +300,17 @@
       if (p.depth > 0.81) ctx.stroke();
       else ctx.fill();
     }
-    if (pad > 70 || (mobile && scrollY < 305)) {
-      const L = mobile ? min(148, (W - 200) * 0.54) : min(299, 1.08 * pad, H * 0.41);
-      const px = mobile ? (W - 196) * 0.245 : pad * 0.466;
+    if ((!mobile && pad >= 34) || (mobile && scrollY < 305)) {
+      const L = mobile
+        ? min(148, (W - 200) * 0.54)
+        : min(299, (pad < 70 ? 1.38 : 1.08) * pad, H * 0.41);
+      const px = mobile ? (W - 196) * 0.245 : pad * 0.48;
       const offset = mobile ? 4 : min(18, pad * 0.065);
-      const side = mobile ? 1.21 : 1.11;
+      const side = mobile ? 1.21 : pad < 70 ? 1.38 : 1.11;
       const drift = sin(time * 0.217) * offset + mouseX * offset * 0.42;
       const light = (dark ? 0.89 : 0.75) * (mobile ? 0.78 : 1);
-      whale(
+      swim(
+        whales[0],
         px + drift,
         (mobile ? 175 - scrollY : H * 0.435) + offset * 2.6 * sin(time * 0.174 + 0.27) + mouseY * 8,
         L,
@@ -203,7 +318,8 @@
         time * 1.28,
         light,
       );
-      whale(
+      swim(
+        whales[1],
         W - px + drift * 0.68,
         (mobile ? 182 - scrollY : H * 0.325) + offset * 2.35 * cos(time * 0.157 + 0.8) + mouseY * 6,
         L * 0.88,
@@ -211,10 +327,16 @@
         time * 1.18 + 1.65,
         light * 0.95,
       );
+    } else {
+      for (const w of whales) w.button.hidden = true;
     }
     ctx.globalAlpha = 1;
   }
   function resize() {
+    for (const w of whales) {
+      w.bubbles = [];
+      w.start = -Infinity;
+    }
     W = html.clientWidth;
     H = innerHeight;
     dpr = min(devicePixelRatio, 2);
@@ -236,6 +358,11 @@
   }
   function refresh() {
     cancelAnimationFrame(frame);
+    for (const w of whales) {
+      w.bubbles = [];
+      w.start = -Infinity;
+      clearTimeout(w.reset);
+    }
     html.toggleAttribute('data-still', paused);
     control.querySelector('span').textContent = paused ? labels.resume : labels.reduce;
     control.setAttribute('aria-pressed', String(paused));

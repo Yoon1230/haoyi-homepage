@@ -1326,3 +1326,20 @@ html[lang='zh-CN'] #copy-name {
     bottom: 4px;
   }
 }
+
+/* A small moving target over each whale, never a full-screen event layer. */
+.whale,
+.whale:not(:disabled):active {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 2;
+  border-radius: 48%;
+  transition: none;
+  touch-action: manipulation;
+}
+.whale[data-swimming] {
+  pointer-events: none;
+}
+.whale:focus-visible {
+  outline: 1px dashed var(--warm);
+}

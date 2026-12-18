@@ -49,6 +49,9 @@ async function test(browser) {
     assert.equal(await count('article.paper'), 5);
     assert.equal(await count('nav a'), 3);
     assert.equal(await count('header .mark, #knot'), 0);
+    assert.equal(await page.locator('link[rel=icon]').getAttribute('href'),
+      await page.locator('#portrait img').getAttribute('src'));
+    assert.equal(await count('.whale:visible'), 2);
     assert.equal(await count('.social a'), 3);
     assert.equal(await count('#projects, [href="#projects"], .project'), 0);
     assert.doesNotMatch(await page.content(), /dblp|先进技术研究院|Institute of Advanced Technology/i);
@@ -156,7 +159,12 @@ async function test(browser) {
     }
     await click('#motion');
     assert.equal(await count('html[data-still]'), 0);
+    if (language === 'index') {
+      await page.locator('.whale').first().press('Enter');
+      await page.waitForSelector('.whale[data-swimming]', { state: 'attached' });
+    }
     await click('#motion');
+    assert.equal(await count('.whale[data-swimming]'), 0);
     for (const id of ['education', 'research', 'about']) {
       await click('nav a[href="#' + id + '"]');
       await page.waitForFunction(
