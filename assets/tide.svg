@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 60" preserveAspectRatio="none">
+  <g fill="none" stroke="#4b8ab8" stroke-width="1.7" stroke-linecap="round" stroke-dasharray=".1 5.4">
+    <path d="M0 36 C76 36 83 -17 153 17 S230 60 288 29"/>
+    <path d="M0 35 C76 35 83 -11 153 20 S230 57 288 29"/>
+    <path d="M0 34 C76 34 83 -5 153 23 S230 54 288 29"/>
+    <path d="M0 33 C76 33 83 1 153 26 S230 51 288 29"/>
+    <path d="M0 32 C76 32 83 7 153 29 S230 48 288 29"/>
+    <path d="M0 31 C76 31 83 13 153 32 S230 45 288 29"/>
+    <path d="M0 30 C76 30 83 19 153 35 S230 42 288 29"/>
+    <path d="M0 29 C76 29 83 25 153 38 S230 39 288 29"/>
+    <path d="M0 28 C76 28 83 31 153 41 S230 36 288 29"/>
+    <path d="M0 27 C76 27 83 37 153 44 S230 33 288 29"/>
+    <path d="M0 26 C76 26 83 43 153 47 S230 30 288 29"/>
+    <path d="M0 25 C76 25 83 49 153 50 S230 27 288 29"/>
+  </g>
+</svg>

@@ -9,10 +9,7 @@
   const control = $('#motion'),
     labels = JSON.parse($('#labels').textContent);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = reduced.matches;
-  try {
-    paused ||= localStorage.getItem('hz-still') === 'yes';
-  } catch {}
+  let paused = html.hasAttribute('data-still');
   let W,
     H,
     pad,
@@ -175,10 +172,11 @@
     ctx.globalAlpha = 1;
   }
   // Hit targets follow the actual body, leaving the rest of the canvas transparent to clicks.
+  const lap = 2.7;
   const whales = [...document.querySelectorAll('.whale')].map((button, index) => {
     const w = { button, index, start: -Infinity, beats: 0, bubbles: [] };
     button.addEventListener('click', () => {
-      if (!paused && time - w.start < 2.7) return;
+      if (!paused && time - w.start < lap) return;
       const { cx, cy, angle, length } = w;
       const x = cx - 0.31 * cos(angle) * length,
         y = cy - 0.31 * sin(angle) * length;
@@ -231,57 +229,145 @@
     }
     ctx.restore();
   }
-  function swim(w, cx, cy, length, angle, phase, opacity) {
+  // The body axis points from the head to the tail. Follow the opposite of
+  // the path tangent, banking a little ahead of each turn.
+  function swim(w, margin) {
     const { button, index } = w;
     const elapsed = time - w.start;
-    const dashing = !paused && elapsed < 2.7;
+    const dashing = !paused && elapsed < lap;
+    const t = dashing ? elapsed / lap : 0;
+    const rush = t * t * (3 - 2 * t);
     if (!paused && !dashing && Number.isFinite(w.start)) {
       w.beats += 4 * PI;
       w.start = -Infinity;
     }
-    phase += w.beats;
-    const sign = index ? 1 : -1;
-    if (dashing) {
-      // One continuous lap, accelerating into a dive and gliding back from the far edge.
-      const t = elapsed / 2.7;
-      const u = t * t * (3 - 2 * t);
-      const beat = sin(PI * t);
-      const top = mobile ? 73 - scrollY : 0;
-      const bottom = mobile ? 294 - scrollY : H;
-      const above = top - length * 0.62;
-      const lap = bottom - top + length * 1.24;
-      cy = above + ((cy - above + sign * u * lap + lap) % lap);
-      cx += sign * sin(2 * PI * u) * length * 0.135;
-      angle += beat * (PI / 2 + PI * index - angle + 0.15 * cos(2 * PI * u));
-      phase += 4 * PI * u;
-      opacity = min(1, opacity * (1 + beat * 0.6));
-    }
-    const hovered = button.matches(':hover,:focus-visible');
-    if (hovered && !paused) opacity = min(1, opacity * 1.32);
+    const side = index ? 1 : -1;
+    const theta = time * (index ? 0.209 : 0.18) - (index ? 0.89 : 0.67) + 2 * PI * rush;
+    const size =
+      (mobile ? min(148, margin * 0.92) : min(299, margin * 0.93, H * 0.4)) * (index ? 0.89 : 1);
+    const across = min(size * 0.215, margin * 0.18);
+    const rise = mobile ? min(54, 108 - size * 0.49) : min(H * 0.274, (H - size) * 0.435);
+    const pivot = mobile ? 184 - scrollY : H * 0.505;
+    const steer = 1.14 + min(1.55, (rise / max(1, across)) * 0.26);
+    // Pull into the middle of the margin on turns so the tail clears links and text.
+    const stride = cos(theta);
+    const bank = stride * stride;
+    const scale = 0.94 + 0.06 * bank;
+    const length = size * scale;
+    const angle = Math.atan2(-side * steer * stride, side * sin(theta));
+    const cx =
+      (index ? W - margin / 2 : margin / 2) +
+      side * across * stride * (0.5 + 0.5 * bank) +
+      mouseX * min(13, margin * 0.05) * bank;
+    const cy = pivot + side * rise * sin(theta) + mouseY * min(12, margin * 0.05);
+    const phase = time * (index ? 1.18 : 1.28) + 1.65 * index + w.beats + 4 * PI * rush;
+    const light = html.dataset.theme === 'dark' ? 0.89 : 0.75;
+    const hover = button.matches(':hover,:focus-visible') && !paused;
+    const opacity = light * (mobile ? 0.8 : 1) * (hover ? 1.28 : 1) * (1 + 0.35 * sin(PI * t));
     Object.assign(w, { cx, cy, length, angle });
-    const width = min(mobile ? W : pad * 0.85, max(42, length * 0.44)),
-      height = length * 1.05;
+    const width = min(margin * 0.58, max(42, size * 0.44)),
+      height = max(35, size * 1.05);
     button.hidden = false;
     button.style.width = width + 'px';
     button.style.height = height + 'px';
-    button.style.transform =
-      'translate(' +
-      (cx - width / 2) +
-      'px,' +
-      (cy - height / 2) +
-      'px) rotate(' +
-      (angle - PI / 2) +
-      'rad)';
+    button.style.transform = `translate(${cx - width / 2}px, ${cy - height / 2}px) rotate(${angle - PI / 2}rad) scale(${scale})`;
     button.toggleAttribute('data-swimming', dashing);
-    if (mobile && dashing) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(0, 73 - scrollY, W, 221);
-      ctx.clip();
-    }
-    whale(cx, cy, length, angle, phase, opacity);
-    if (mobile && dashing) ctx.restore();
+    whale(cx, cy, length, angle, phase, min(1, opacity));
     splash(w, elapsed);
+  }
+
+  // One overlay for the pointer, and short-lived rings for intentional clicks.
+  // Touch drags and text selection never emit water particles.
+  const fine = matchMedia('(any-hover: hover) and (any-pointer: fine) and (forced-colors: none)');
+  const highContrast = matchMedia('(forced-colors: active)');
+  const ring = document.createElement('div');
+  ring.className = 'pointer-ring';
+  ring.setAttribute('aria-hidden', 'true');
+  ring.hidden = true;
+  document.body.append(ring);
+  const waves = [];
+  let lit = null,
+    pointerFrame = 0;
+  function clearPointer() {
+    cancelAnimationFrame(pointerFrame);
+    pointerFrame = 0;
+    ring.hidden = true;
+    lit?.removeAttribute('data-lit');
+    lit = null;
+  }
+  function reflect(e) {
+    pointerFrame = 0;
+    if (paused || e.buttons || e.target.closest('dialog') || !e.target.isConnected) {
+      clearPointer();
+      return;
+    }
+    const next = e.target.closest('.glass,.paper,#news-items li,.school');
+    if (next !== lit) {
+      lit?.removeAttribute('data-lit');
+      lit = next;
+    }
+    if (lit) {
+      const rect = lit.getBoundingClientRect();
+      lit.style.setProperty('--mx', e.clientX - rect.left + 'px');
+      lit.style.setProperty('--my', e.clientY - rect.top + 'px');
+      lit.setAttribute('data-lit', '');
+    }
+    const link = e.target.closest('button:enabled,a[href]');
+    const reading = e.target.closest('p,h1,h2,h3,time,.authors,#news-items li,pre,textarea,input');
+    ring.hidden = !!(!link && reading);
+    ring.classList.toggle('over-control', !!link);
+    ring.style.translate = e.clientX + 'px ' + e.clientY + 'px';
+  }
+  function ripple(e) {
+    if (
+      paused ||
+      e.button !== 0 ||
+      e.target.closest('dialog,#motion') ||
+      document.querySelector('dialog[open]') ||
+      highContrast.matches
+    )
+      return;
+    const action = e.target.closest('a,button');
+    if (
+      !action &&
+      (e.target.closest('p,h1,h2,h3,.authors,pre,input,textarea') ||
+        getSelection()?.isCollapsed === false)
+    )
+      return;
+    const x = e.clientX,
+      y = e.clientY;
+    const ping = document.createElement('i');
+    ping.className = 'tap-wave';
+    ping.setAttribute('aria-hidden', 'true');
+    ping.style.translate = x + 'px ' + y + 'px';
+    document.body.append(ping);
+    const remove = () => ping.remove();
+    ping.addEventListener('animationend', remove, { once: true });
+    ping.addEventListener('animationcancel', remove, { once: true });
+    if (!ping.getAnimations().length) remove();
+    if (!action) {
+      if (waves.length === 4) waves.shift();
+      waves.push({ x, y, start: time });
+    }
+  }
+  function drawWaves() {
+    for (let i = waves.length - 1; i >= 0; i--) {
+      const { x, y, start } = waves[i];
+      const f = (time - start) / 0.92;
+      if (f >= 1) {
+        waves.splice(i, 1);
+        continue;
+      }
+      const r = (mobile ? 66 : 86) * sqrt(f);
+      ctx.globalAlpha = 0.72 * (1 - f) ** 2;
+      for (let j = 0; j < 24; j++) {
+        const a = (j * PI) / 12;
+        ctx.beginPath();
+        ctx.arc(x + r * cos(a), y + 0.65 * r * sin(a), j % 3 ? 1.15 : 2, 0, 2 * PI);
+        if (j % 3) ctx.fill();
+        else ctx.stroke();
+      }
+    }
   }
   function draw() {
     ctx.clearRect(0, 0, W, H);
@@ -301,38 +387,17 @@
       else ctx.fill();
     }
     if ((!mobile && pad >= 34) || (mobile && scrollY < 305)) {
-      const L = mobile
-        ? min(148, (W - 200) * 0.54)
-        : min(299, (pad < 70 ? 1.38 : 1.08) * pad, H * 0.41);
-      const px = mobile ? (W - 196) * 0.245 : pad * 0.48;
-      const offset = mobile ? 4 : min(18, pad * 0.065);
-      const side = mobile ? 1.21 : pad < 70 ? 1.38 : 1.11;
-      const drift = sin(time * 0.217) * offset + mouseX * offset * 0.42;
-      const light = (dark ? 0.89 : 0.75) * (mobile ? 0.78 : 1);
-      swim(
-        whales[0],
-        px + drift,
-        (mobile ? 175 - scrollY : H * 0.435) + offset * 2.6 * sin(time * 0.174 + 0.27) + mouseY * 8,
-        L,
-        side + 0.09 * cos(time * 0.265),
-        time * 1.28,
-        light,
-      );
-      swim(
-        whales[1],
-        W - px + drift * 0.68,
-        (mobile ? 182 - scrollY : H * 0.325) + offset * 2.35 * cos(time * 0.157 + 0.8) + mouseY * 6,
-        L * 0.88,
-        PI + side + 0.14 * sin(time * 0.22),
-        time * 1.18 + 1.65,
-        light * 0.95,
-      );
+      const margin = mobile ? (W - 196) / 2 : pad;
+      for (const w of whales) swim(w, margin);
     } else {
       for (const w of whales) w.button.hidden = true;
     }
+    drawWaves();
     ctx.globalAlpha = 1;
   }
   function resize() {
+    clearPointer();
+    waves.length = 0;
     for (const w of whales) {
       w.bubbles = [];
       w.start = -Infinity;
@@ -349,7 +414,9 @@
     draw();
   }
   function run(now) {
-    if (now - prev > 1000 / 24) {
+    // Reserve full-rate drawing for short interactions.
+    const active = waves.length || whales.some((w) => time - w.start < lap);
+    if (now - prev >= 1000 / (active ? 60 : 30) - 1) {
       if (prev) time += min(90, now - prev) / 1000;
       prev = now;
       draw();
@@ -358,6 +425,16 @@
   }
   function refresh() {
     cancelAnimationFrame(frame);
+    clearPointer();
+    waves.length = 0;
+    document.querySelectorAll('.tap-wave').forEach((el) => el.remove());
+    if (paused) {
+      html.removeAttribute('data-intro');
+      document
+        .getAnimations()
+        .filter((a) => a.id === 'filter')
+        .forEach((a) => a.cancel());
+    }
     for (const w of whales) {
       w.bubbles = [];
       w.start = -Infinity;
@@ -379,12 +456,17 @@
   };
   reduced.addEventListener('change', () => {
     paused = reduced.matches;
+    try {
+      paused ||= localStorage.getItem('hz-still') === 'yes';
+    } catch {}
     refresh();
   });
   addEventListener('resize', resize, { passive: true });
   addEventListener(
     'scroll',
     () => {
+      clearPointer();
+      waves.length = 0;
       if (mobile && paused) draw();
     },
     { passive: true },
@@ -392,13 +474,37 @@
   addEventListener(
     'pointermove',
     (e) => {
-      if (!paused && e.pointerType === 'mouse') {
+      if (!paused && e.pointerType === 'mouse' && fine.matches) {
+        cancelAnimationFrame(pointerFrame);
+        pointerFrame = requestAnimationFrame(() => reflect(e));
         mouseX = e.clientX / W - 0.5;
         mouseY = e.clientY / H - 0.5;
       }
     },
     { passive: true },
   );
+  let pointerType;
+  document.addEventListener(
+    'pointerdown',
+    (e) => {
+      clearPointer();
+      pointerType = e.pointerType;
+      if (pointerType === 'mouse') ripple(e);
+    },
+    { passive: true },
+  );
+  document.addEventListener('pointerleave', clearPointer);
+  document.addEventListener('pointercancel', clearPointer);
+  // Waiting for a tap on touch screens prevents ripples while scrolling.
+  document.addEventListener(
+    'click',
+    (e) => {
+      if (e.detail > 0 && (e.pointerType || pointerType) !== 'mouse') ripple(e);
+    },
+    { passive: true },
+  );
+  addEventListener('blur', clearPointer);
+  fine.addEventListener('change', clearPointer);
   document.addEventListener('visibilitychange', refresh);
   new MutationObserver(() => {
     buildAtlas();

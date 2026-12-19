@@ -16,7 +16,18 @@
   <link rel="alternate" hreflang="en" href="https://yoon1230.github.io/haoyi-homepage/">
   <link rel="alternate" hreflang="zh" href="https://yoon1230.github.io/haoyi-homepage/zh.html">
   <link rel="stylesheet" href="style.css">
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem('hz-theme')||'light'}catch{}</script>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try {
+        root.dataset.theme = localStorage.getItem('hz-theme') || 'light';
+        still ||= localStorage.getItem('hz-still') === 'yes';
+      } catch {}
+      root.toggleAttribute('data-still', still);
+      if (!still && (!location.hash || location.hash === '#about')) root.setAttribute('data-intro', '');
+    })();
+  </script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://yoon1230.github.io/haoyi-homepage/zh.html","mainEntity":{"@type":"Person","name":"Haoyi Zhao","alternateName":"赵豪宜","affiliation":{"@type":"CollegeOrUniversity","name":"University of Science and Technology of China"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Hefei University of Technology"},"sameAs":["https://github.com/Yoon1230","https://openreview.net/profile?id=~Haoyi_Zhao3"],"description":"我希望从事搜广推相关的算法工作，欢迎内推！","subjectOf":[{"@type":"ScholarlyArticle","name":"MorITS: Morphology-Aware Modeling for Irregular Time Series Forecasting","url":"https://openreview.net/forum?id=ZIfKzboCqr"},{"@type":"ScholarlyArticle","name":"PMSC: Periodicity-Guided Multi-Resolution Spectral Coupling for Time Series Forecasting","url":"https://openreview.net/forum?id=lOtdYRh3FP"},{"@type":"ScholarlyArticle","name":"Time–Frequency Non-Stationary Modeling for Multivariate Time Series Forecasting","url":"https://openreview.net/forum?id=ToQ5pSsGvK"},{"@type":"ScholarlyArticle","name":"Event-Guided Scene Text Image Super-Resolution","url":"https://openreview.net/forum?id=YOrxqpVsJ5"},{"@type":"ScholarlyArticle","name":"Event-Based Dynamic Turbulence Mitigation","url":"https://doi.org/10.1109/LSP.2025.3648967"}]}}</script>
   <script defer src="app.js"></script>
   <script defer src="signal.js"></script>
@@ -76,8 +87,10 @@
     <section id="research">
       <div class="section-head"><h2>学术论文</h2>
         <a href="https://openreview.net/profile?id=~Haoyi_Zhao3" target="_blank" rel="noopener noreferrer" class="subtle"><svg aria-hidden="true" class="icon BookOpen" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>OpenReview <svg aria-hidden="true" class="icon ArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
-      <div class="filters glass" aria-label="筛选论文" role="group">
-        <button data-filter="all" aria-pressed="true">全部<sup>5</sup></button><button data-filter="time" aria-pressed="false">时间序列<sup>3</sup></button><button data-filter="vision" aria-pressed="false">事件视觉<sup>2</sup></button><button data-filter="first" aria-pressed="false">第一作者<sup>3</sup></button>
+      <div class="filter-strip">
+        <div class="filters glass" aria-label="筛选论文" role="group">
+          <button data-filter="all" aria-pressed="true">全部<sup>5</sup></button><button data-filter="time" aria-pressed="false">时间序列<sup>3</sup></button><button data-filter="vision" aria-pressed="false">事件视觉<sup>2</sup></button><button data-filter="first" aria-pressed="false">第一作者<sup>3</sup></button>
+        </div>
       </div>
       <div id="papers">
     <article class="paper" id="morits" data-tags="all time first">

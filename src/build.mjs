@@ -206,7 +206,18 @@ function render(lang) {
   <link rel="alternate" hreflang="en" href="${site}">
   <link rel="alternate" hreflang="zh" href="${site}zh.html">
   <link rel="stylesheet" href="style.css">
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem('hz-theme')||'light'}catch{}</script>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try {
+        root.dataset.theme = localStorage.getItem('hz-theme') || 'light';
+        still ||= localStorage.getItem('hz-still') === 'yes';
+      } catch {}
+      root.toggleAttribute('data-still', still);
+      if (!still && (!location.hash || location.hash === '#about')) root.setAttribute('data-intro', '');
+    })();
+  </script>
   <script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
@@ -275,8 +286,10 @@ function render(lang) {
     <section id="research">
       <div class="section-head"><h2>${l('Publications', '学术论文')}</h2>
         ${ext(me.review, icon('BookOpen') + 'OpenReview ' + icon('ArrowUpRight'), 'subtle')}</div>
-      <div class="filters glass" aria-label="${l('Filter publications', '筛选论文')}" role="group">
-        ${filters.map(([key, name]) => `<button data-filter="${key}" aria-pressed="${key === 'all'}">${name}<sup>${papers.filter((p) => tags(p).includes(key)).length}</sup></button>`).join('')}
+      <div class="filter-strip">
+        <div class="filters glass" aria-label="${l('Filter publications', '筛选论文')}" role="group">
+          ${filters.map(([key, name]) => `<button data-filter="${key}" aria-pressed="${key === 'all'}">${name}<sup>${papers.filter((p) => tags(p).includes(key)).length}</sup></button>`).join('')}
+        </div>
       </div>
       <div id="papers">${papers.map(article).join('\n')}</div>
     </section>

@@ -177,7 +177,101 @@ async function test(browser) {
     console.log(language, 'interaction checks passed');
   }
   assert.deepEqual(errors, []);
+  await page.close();
 }
+
+async function testMotion(browser) {
+  const errors = [];
+  async function open(options) {
+    const page = await browser.newPage({ reducedMotion: 'no-preference', ...options });
+    page.setDefaultTimeout(5000);
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.addInitScript(() => {
+      window.effects = [];
+      document.addEventListener('animationstart', (event) =>
+        window.effects.push(event.animationName),
+      );
+    });
+    await page.goto(file('zh.html'));
+    await page.evaluate(() => document.fonts.ready);
+    return page;
+  }
+  const page = await open({ viewport: { width: 1440, height: 920 } });
+  await page.waitForFunction(() => window.effects.includes('surface'));
+  const link = page.locator('nav a[href="#research"]');
+  await link.hover();
+  await page.waitForSelector('nav[data-lit]');
+  assert.ok(await page.locator('.pointer-ring.over-control').isVisible());
+  const x = () => page.locator('nav').evaluate((nav) => nav.style.getPropertyValue('--mx'));
+  const first = await x();
+  await page.locator('nav a[href="#education"]').hover();
+  await page.waitForFunction(
+    (value) => document.querySelector('nav').style.getPropertyValue('--mx') !== value,
+    first,
+  );
+  await page
+    .locator('.bio p')
+    .first()
+    .hover({ position: { x: 5, y: 8 } });
+  await page.waitForSelector('.pointer-ring', { state: 'hidden' });
+  await page.mouse.click(228, 169);
+  await page.waitForFunction(() => window.effects.includes('tap'));
+  await page.waitForSelector('.tap-wave', { state: 'detached' });
+  for (const whale of await page.locator('.whale').all()) {
+    const box = await whale.boundingBox();
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await page.waitForFunction(
+      (el) => el.hasAttribute('data-swimming'),
+      await whale.elementHandle(),
+    );
+  }
+  await page.locator('#theme').click();
+  await page.locator('#morits').scrollIntoViewIfNeeded();
+  await page.locator('#morits h3 a').hover();
+  await page.waitForSelector('#morits[data-lit]');
+  const transitions = await page.evaluate(() => {
+    document.querySelector('[data-filter=vision]').click();
+    return document.getAnimations().filter((a) => a.id === 'filter').length;
+  });
+  assert.equal(transitions, 2);
+  await page.locator('#motion').click();
+  await page.reload();
+  assert.equal(await page.locator('html[data-still]').count(), 1);
+  await link.hover();
+  await page.mouse.click(228, 169);
+  assert.equal(
+    await page.locator('.tap-wave, .pointer-ring:visible, [data-lit], [data-swimming]').count(),
+    0,
+  );
+  assert.deepEqual(await page.evaluate(() => window.effects), []);
+  await page.close();
+
+  const mobile = await open({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  await mobile.touchscreen.tap(12, 340);
+  await mobile.waitForFunction(() => window.effects.includes('tap'));
+  const cdp = await mobile.context().newCDPSession(mobile);
+  const touch = (type, y) =>
+    cdp.send('Input.dispatchTouchEvent', { type, touchPoints: y ? [{ x: 12, y }] : [] });
+  await touch('touchStart', 600);
+  await touch('touchMove', 540);
+  await touch('touchMove', 280);
+  await touch('touchEnd');
+  await mobile.waitForFunction(() => scrollY > 40);
+  await mobile.waitForSelector('.tap-wave', { state: 'detached' });
+  assert.equal(
+    await mobile.evaluate(() => window.effects.filter((name) => name === 'tap').length),
+    1,
+  );
+  assert.equal(await mobile.locator('.pointer-ring:visible').count(), 0);
+  await mobile.close();
+  assert.deepEqual(errors, []);
+  console.log('Pointer, touch, motion and pause checks passed');
+}
+
 (async () => {
   const browser = await chromium.launch({
     headless: true,
@@ -185,6 +279,7 @@ async function test(browser) {
   });
   try {
     await test(browser);
+    await testMotion(browser);
   } finally {
     await browser.close();
   }

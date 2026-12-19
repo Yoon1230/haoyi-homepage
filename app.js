@@ -95,12 +95,25 @@
   addEventListener('resize', refreshPills);
 
   function filter(category) {
+    const changed = $('[data-filter][aria-pressed=true]').dataset.filter !== category;
     all('[data-filter]').forEach((b) =>
       b.setAttribute('aria-pressed', String(b.dataset.filter === category)),
     );
     indicator($('[data-filter][aria-pressed=true]'));
     papers.forEach((p) => {
+      p.getAnimations()
+        .find((a) => a.id === 'filter')
+        ?.cancel();
       p.hidden = !p.dataset.tags.split(' ').includes(category);
+      if (changed && !p.hidden && !html.hasAttribute('data-still')) {
+        p.animate(
+          [
+            { opacity: 0.45, transform: 'translateY(6px)' },
+            { opacity: 1, transform: 'none' },
+          ],
+          { id: 'filter', duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' },
+        );
+      }
     });
     scheduleUpdate();
   }
